@@ -1,0 +1,27 @@
+timeouts: 0
+door closes hall3 nearest all doors open 91.7 door closed at 20 s 127.2 extra 35.5 s
+door closes big4 nearest all doors open 48.3 door closed at 20 s 54.8 extra 6.5 s
+door closes tower3 nearest all doors open 97.8 door closed at 20 s 106.4 extra 8.6 s
+door closes hall3 best all doors open 67.7 door closed at 20 s 86.3 extra 18.5 s
+door closes big4 best all doors open 41.6 door closed at 20 s 53.0 extra 11.4 s
+door closes tower3 best all doors open 97.0 door closed at 20 s 106.0 extra 9.0 s
+door closes hall3 q all doors open 68.3 door closed at 20 s 93.1 extra 24.8 s
+door closes big4 q all doors open 43.4 door closed at 20 s 56.2 extra 12.8 s
+door closes tower3 q all doors open 98.0 door closed at 20 s 106.3 extra 8.3 s
+door closes hall3 q vs nearest median -33.9 p 0.0
+door closes big4 q vs nearest median 1.6 p 0.2494
+door closes tower3 q vs nearest median 0.6 p 0.9032
+adopt share 0 makespan 79.4 mean time Q users nan nearest users 31.2 hall3 90.6 asym 99.3 big4 48.3
+adopt share 0.25 makespan 70.1 mean time Q users 27.1 nearest users 29.9 hall3 77.9 asym 87.8 big4 44.5
+adopt share 0.5 makespan 65.3 mean time Q users 27.8 nearest users 29.5 hall3 71.4 asym 80.6 big4 43.9
+adopt share 0.75 makespan 62.2 mean time Q users 28.1 nearest users 28.7 hall3 69.4 asym 74.2 big4 43.0
+adopt share 1 makespan 61.4 mean time Q users 28.2 nearest users nan hall3 68.3 asym 72.7 big4 43.4
+slow hall2 nearest all normal 132.6 10 % slow 131.4 slow people mean 76.9 others mean 51.5
+slow asym nearest all normal 97.6 10 % slow 99.6 slow people mean 51.5 others mean 36.0
+slow tower3 nearest all normal 97.8 10 % slow 116.2 slow people mean 70.2 others mean 43.5
+slow hall2 best all normal 98.8 10 % slow 99.3 slow people mean 71.3 others mean 45.4
+slow asym best all normal 68.7 10 % slow 73.2 slow people mean 48.4 others mean 32.0
+slow tower3 best all normal 97.0 10 % slow 116.9 slow people mean 69.6 others mean 43.1
+slow hall2 q all normal 100.2 10 % slow 102.5 slow people mean 71.2 others mean 46.4
+slow asym q all normal 72.7 10 % slow 75.3 slow people mean 48.6 others mean 32.1
+slow tower3 q all normal 98.0 10 % slow 117.4 slow people mean 70.3 others mean 43.3

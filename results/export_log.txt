@@ -1,0 +1,22 @@
+rooms: 14
+python hall2  nearest 133.7
+python hall2  best 96.5
+python hall2  q 99.7
+python asym  nearest 93.8
+python asym  best 68.5
+python asym  q 71.0
+python tower3  nearest 101.2
+python tower3  best 98.8
+python tower3  q 98.0
+python towerasym  nearest 128.2
+python towerasym  best 99.8
+python towerasym  q 104.4
+python hall3 fire 0.3 m/s nearest 134.8
+python hall3 fire 0.3 m/s best 112.9
+python hall3 fire 0.3 m/s q 108.2
+python asym herding 0.6 nearest 95.5
+python asym herding 0.6 best 70.9
+python asym herding 0.6 q 72.8
+python tower3 fire 0.3 m/s nearest 136.5
+python tower3 fire 0.3 m/s best 134.3
+python tower3 fire 0.3 m/s q 135.9

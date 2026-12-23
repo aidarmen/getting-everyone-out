@@ -1,0 +1,10 @@
+frozen check before training: 225.3 s
+episode 25 frozen check: 107.5 s
+episode 50 frozen check: 92.5 s
+episode 75 frozen check: 92.7 s
+episode 100 frozen check: 90.7 s
+same check, nearest door: 112.0 s, best-response: 86.9 s
+asym 200 people, 5 starts: nearest 99.1 best 69.7 new table 70.3 saved table 68.2
+pillar 200 people, 5 starts: nearest 134.6 best 101.1 new table 106.3 saved table 110.2
+corridor 200 people, 5 starts: nearest 85.7 best 58.6 new table 69.7 saved table 64.9
+done in 17.4 s

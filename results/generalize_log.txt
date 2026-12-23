@@ -1,0 +1,49 @@
+learning q_random frozen check start 247.9 end 143.7 per seed [142.2  70.2  75.8 123.   73.9  72.5 639.3  79.4  79.6  80.9]
+timeouts: 710
+alone states that prefer the second door q_queue 3/41 7/42 8/41 4/42 7/41
+alone states that prefer the second door q_build 8/42 11/42 11/42 9/42 13/42 19/42 9/42 4/42 6/42 8/42
+alone states that prefer the second door q_random 15/42 14/42 15/42 12/42 14/42 12/42 20/42 16/42 24/42 14/42
+60 new random rooms nearest mean 78.0 ratio to best 1.288 runs with people left 0 of 60
+60 new random rooms best mean 62.6 ratio to best 1.0 runs with people left 0 of 60
+60 new random rooms q_queue mean 64.6 ratio to best 1.05 runs with people left 0 of 300
+60 new random rooms q_build mean 69.2 ratio to best 1.18 runs with people left 1 of 600
+60 new random rooms q_random mean 172.3 ratio to best 3.179 runs with people left 33 of 600
+q_random seeds without people left [1, 2, 3, 4, 5, 9] mean 72.6 ratio to best 1.221
+new rooms q_queue vs best median 2.0 p 0.0004
+new rooms q_queue vs q_random median -113.2 p 0.0
+200 hall2 people 200 nearest 128.9 best 95.3 q_queue 100.6 q_build 106.8 q_random 273.1
+200 hall3 people 200 nearest 91.6 best 67.9 q_queue 68.1 q_build 69.4 q_random 126.7
+200 lroom people 200 nearest 73.7 best 65.5 q_queue 68.2 q_build 71.1 q_random 153.9
+200 pillar people 200 nearest 137.4 best 101.7 q_queue 106.6 q_build 109.6 q_random 115.6
+200 blocked people 200 nearest 123.9 best 97.1 q_queue 99.4 q_build 108.8 q_random 347.8
+200 asym people 200 nearest 95.4 best 70.2 q_queue 73.4 q_build 77.6 q_random 267.4
+200 big4 people 200 nearest 46.3 best 41.1 q_queue 43.6 q_build 48.9 q_random 192.8
+200 corridor people 200 nearest 87.3 best 59.3 q_queue 66.6 q_build 73.4 q_random 116.9
+200 furniture people 200 nearest 128.2 best 98.7 q_queue 100.8 q_build 103.6 q_random 243.2
+200 tower2 people 200 nearest 84.9 best 83.6 q_queue 83.4 q_build 83.3 q_random 202.6
+200 tower3 people 200 nearest 99.8 best 99.0 q_queue 98.7 q_build 98.3 q_random 226.9
+200 towerasym people 200 nearest 125.8 best 100.2 q_queue 106.1 q_build 107.9 q_random 243.9
+200 hall6 people 200 nearest 44.0 best 32.2 q_queue 33.5 q_build 36.7 q_random 68.1
+200 hall8 people 200 nearest 32.7 best 25.5 q_queue 27.7 q_build 29.3 q_random 50.1
+200 q_random vs q_queue median 138.5 p 0.0 lower mean in 0 of 14 rooms
+200 q_random vs q_build median 136.3 p 0.0 lower mean in 0 of 14 rooms
+200 q_random vs nearest median 119.7 p 0.0 lower mean in 1 of 14 rooms
+200 mean ratio to best response nearest 1.26 best 1.0 q_queue 1.043 q_build 1.097 q_random 2.569
+400 hall2 people 400 nearest 263.8 best 189.3 q_queue 192.3 q_build 195.2 q_random 341.8
+400 hall3 people 400 nearest 180.0 best 128.2 q_queue 130.9 q_build 132.0 q_random 205.9
+400 lroom people 396 nearest 146.1 best 128.2 q_queue 129.4 q_build 132.0 q_random 196.3
+400 pillar people 400 nearest 276.8 best 197.4 q_queue 206.6 q_build 210.4 q_random 219.9
+400 blocked people 400 nearest 207.0 best 192.9 q_queue 194.9 q_build 197.7 q_random 398.2
+400 asym people 400 nearest 194.3 best 133.7 q_queue 137.4 q_build 140.7 q_random 366.8
+400 big4 people 400 nearest 87.3 best 75.4 q_queue 76.3 q_build 84.5 q_random 224.3
+400 corridor people 264 nearest 115.5 best 76.7 q_queue 86.0 q_build 94.6 q_random 159.2
+400 furniture people 400 nearest 250.2 best 192.2 q_queue 193.4 q_build 194.5 q_random 334.5
+400 tower2 people 400 nearest 135.4 best 132.6 q_queue 133.8 q_build 133.8 q_random 258.0
+400 tower3 people 400 nearest 165.2 best 162.1 q_queue 163.1 q_build 163.2 q_random 288.8
+400 towerasym people 400 nearest 221.5 best 164.0 q_queue 173.1 q_build 175.6 q_random 294.7
+400 hall6 people 400 nearest 85.8 best 54.9 q_queue 57.0 q_build 60.0 q_random 107.1
+400 hall8 people 400 nearest 64.5 best 43.3 q_queue 45.3 q_build 46.1 q_random 75.2
+400 q_random vs q_queue median 132.0 p 0.0 lower mean in 0 of 14 rooms
+400 q_random vs q_build median 130.9 p 0.0 lower mean in 0 of 14 rooms
+400 q_random vs nearest median 88.5 p 0.0 lower mean in 1 of 14 rooms
+400 mean ratio to best response nearest 1.305 best 1.0 q_queue 1.03 q_build 1.06 q_random 1.919

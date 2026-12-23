@@ -1,0 +1,61 @@
+timeouts: 0
+fire cell hall3 [23 11]
+smoke hall3 nearest spread 0.1 m/s no fire 89.4 fire 130.6 extra 41.1 person-s in smoke 2681 in smoke at 60 s 36.5
+smoke hall3 nearest spread 0.3 m/s no fire 89.4 fire 129.7 extra 40.2 person-s in smoke 5891 in smoke at 60 s 68.5
+smoke hall3 nearest spread 1.0 m/s no fire 89.4 fire 134.0 extra 44.6 person-s in smoke 9232 in smoke at 60 s 79.8
+smoke hall3 best spread 0.1 m/s no fire 66.3 fire 97.9 extra 31.7 person-s in smoke 420 in smoke at 60 s 7.5
+smoke hall3 best spread 0.3 m/s no fire 66.3 fire 110.8 extra 44.5 person-s in smoke 3893 in smoke at 60 s 55.5
+smoke hall3 best spread 1.0 m/s no fire 66.3 fire 116.1 extra 49.8 person-s in smoke 8231 in smoke at 60 s 78.7
+smoke hall3 q spread 0.1 m/s no fire 68.6 fire 100.8 extra 32.3 person-s in smoke 654 in smoke at 60 s 13.2
+smoke hall3 q spread 0.3 m/s no fire 68.6 fire 107.7 extra 39.1 person-s in smoke 3870 in smoke at 60 s 55.3
+smoke hall3 q spread 1.0 m/s no fire 68.6 fire 112.3 extra 43.7 person-s in smoke 8115 in smoke at 60 s 78.5
+smoke hall3 spread 0.1 q vs nearest median -29.7 p 0.0
+smoke hall3 spread 0.3 q vs nearest median -19.5 p 0.0
+smoke hall3 spread 1.0 q vs nearest median -19.7 p 0.0
+fire cell big4 [34 29]
+smoke big4 nearest spread 0.1 m/s no fire 48.3 fire 66.6 extra 18.3 person-s in smoke 0 in smoke at 60 s 0.0
+smoke big4 nearest spread 0.3 m/s no fire 48.3 fire 67.5 extra 19.2 person-s in smoke 108 in smoke at 60 s 0.4
+smoke big4 nearest spread 1.0 m/s no fire 48.3 fire 71.6 extra 23.2 person-s in smoke 3304 in smoke at 60 s 14.8
+smoke big4 best spread 0.1 m/s no fire 41.3 fire 59.6 extra 18.3 person-s in smoke 1 in smoke at 60 s 0.0
+smoke big4 best spread 0.3 m/s no fire 41.3 fire 60.8 extra 19.5 person-s in smoke 133 in smoke at 60 s 0.9
+smoke big4 best spread 1.0 m/s no fire 41.3 fire 65.4 extra 24.1 person-s in smoke 3106 in smoke at 60 s 6.0
+smoke big4 q spread 0.1 m/s no fire 43.2 fire 61.6 extra 18.4 person-s in smoke 1 in smoke at 60 s 0.0
+smoke big4 q spread 0.3 m/s no fire 43.2 fire 62.9 extra 19.7 person-s in smoke 163 in smoke at 60 s 1.0
+smoke big4 q spread 1.0 m/s no fire 43.2 fire 66.4 extra 23.2 person-s in smoke 3223 in smoke at 60 s 7.0
+smoke big4 spread 0.1 q vs nearest median -5.6 p 0.0003
+smoke big4 spread 0.3 q vs nearest median -4.1 p 0.0
+smoke big4 spread 1.0 q vs nearest median -5.3 p 0.0003
+fire cell tower3 [7 6]
+smoke tower3 nearest spread 0.1 m/s no fire 100.4 fire 126.0 extra 25.7 person-s in smoke 0 in smoke at 60 s 0.0
+smoke tower3 nearest spread 0.3 m/s no fire 100.4 fire 134.6 extra 34.2 person-s in smoke 904 in smoke at 60 s 10.0
+smoke tower3 nearest spread 1.0 m/s no fire 100.4 fire 162.7 extra 62.3 person-s in smoke 8968 in smoke at 60 s 90.1
+smoke tower3 best spread 0.1 m/s no fire 98.3 fire 126.9 extra 28.6 person-s in smoke 0 in smoke at 60 s 0.0
+smoke tower3 best spread 0.3 m/s no fire 98.3 fire 130.9 extra 32.6 person-s in smoke 851 in smoke at 60 s 12.4
+smoke tower3 best spread 1.0 m/s no fire 98.3 fire 162.3 extra 64.0 person-s in smoke 8910 in smoke at 60 s 88.9
+smoke tower3 q spread 0.1 m/s no fire 97.5 fire 125.7 extra 28.2 person-s in smoke 0 in smoke at 60 s 0.0
+smoke tower3 q spread 0.3 m/s no fire 97.5 fire 132.8 extra 35.2 person-s in smoke 868 in smoke at 60 s 11.5
+smoke tower3 q spread 1.0 m/s no fire 97.5 fire 161.6 extra 64.1 person-s in smoke 8808 in smoke at 60 s 88.1
+smoke tower3 spread 0.1 q vs nearest median -0.5 p 0.5838
+smoke tower3 spread 0.3 q vs nearest median -2.0 p 0.1981
+smoke tower3 spread 1.0 q vs nearest median -1.2 p 0.4048
+herd hall2 nearest 0 132.6 0.2 131.3 0.4 132.1 0.6 131.9 0.8 132.1 p=0.8 vs 0 median -1.5 p 0.5999
+herd asym nearest 0 97.6 0.2 99.3 0.4 98.4 0.6 97.7 0.8 97.3 p=0.8 vs 0 median -0.3 p 0.8456
+herd big4 nearest 0 48.3 0.2 47.9 0.4 47.9 0.6 48.1 0.8 47.6 p=0.8 vs 0 median -2.1 p 0.3249
+herd in smoke hall3 nearest 0 129.7 smoke 5891 0.2 128.7 smoke 5886 0.4 129.3 smoke 5967 0.6 129.0 smoke 5972 0.8 129.5 smoke 6009
+herd hall2 best 0 98.8 0.2 98.3 0.4 99.9 0.6 97.8 0.8 96.8 p=0.8 vs 0 median -3.0 p 0.2369
+herd asym best 0 68.7 0.2 69.5 0.4 68.4 0.6 69.8 0.8 70.5 p=0.8 vs 0 median 2.2 p 0.1441
+herd big4 best 0 41.6 0.2 42.2 0.4 41.4 0.6 42.6 0.8 42.4 p=0.8 vs 0 median 1.6 p 0.2382
+herd in smoke hall3 best 0 110.8 smoke 3893 0.2 108.9 smoke 3906 0.4 112.0 smoke 4122 0.6 109.5 smoke 3995 0.8 114.3 smoke 4382
+herd hall2 q 0 100.2 0.2 99.1 0.4 100.9 0.6 101.0 0.8 103.2 p=0.8 vs 0 median 2.7 p 0.0022
+herd asym q 0 72.7 0.2 73.7 0.4 73.4 0.6 73.6 0.8 78.6 p=0.8 vs 0 median 5.9 p 0.0
+herd big4 q 0 43.4 0.2 43.5 0.4 43.4 0.6 43.0 0.8 44.2 p=0.8 vs 0 median 1.0 p 0.0263
+herd in smoke hall3 q 0 107.7 smoke 3870 0.2 108.1 smoke 3917 0.4 107.6 smoke 3964 0.6 111.6 smoke 4183 0.8 113.9 smoke 4352
+groups hall2 nearest alone 132.6 groups 133.7 extra median -0.8 p 0.7733 group members mean 57.6 people alone mean 54.5
+groups asym nearest alone 97.6 groups 100.2 extra median 4.0 p 0.1048 group members mean 40.1 people alone mean 36.6
+groups tower3 nearest alone 97.8 groups 113.4 extra median 16.6 p 0.0 group members mean 51.8 people alone mean 47.6
+groups hall2 best alone 98.8 groups 99.6 extra median 0.3 p 0.642 group members mean 51.2 people alone mean 46.8
+groups asym best alone 68.7 groups 70.6 extra median 1.0 p 0.1132 group members mean 34.6 people alone mean 32.2
+groups tower3 best alone 97.0 groups 110.6 extra median 12.6 p 0.0 group members mean 52.5 people alone mean 47.5
+groups hall2 q alone 100.2 groups 101.7 extra median 1.2 p 0.0558 group members mean 50.8 people alone mean 47.1
+groups asym q alone 72.7 groups 74.8 extra median 2.7 p 0.0218 group members mean 35.4 people alone mean 32.5
+groups tower3 q alone 98.0 groups 111.6 extra median 13.4 p 0.0 group members mean 52.2 people alone mean 47.3

@@ -1,0 +1,133 @@
+sign seed 3 frozen check 102.9
+sign seed 0 frozen check 115.5
+sign seed 1 frozen check 99.9
+sign seed 2 frozen check 106.9
+sign seed 4 frozen check 106.6
+sign learning frozen check start 235.8 end 106.3 per seed [115.5  99.9 106.9 102.9 106.6]
+logit frozen check {2: np.float64(88.36666666666666), 5: np.float64(86.76666666666667), 10: np.float64(92.06666666666666)}
+logit beta 5
+frozen check plan 93.7 width 97.5 best 86.9 nearest 112.0
+timeouts: {'nearest': 0, 'width': 0, 'logit': 0, 'best': 0, 'plan': 0, 'sign': 6, 'q': 0, 'q_greedy': 0}
+hall2 200 nearest 128.9 width 101.8 logit 99.4 best 95.3 plan 99.8 sign 113.0 q 100.6 q_greedy 100.8 lb 84.0
+   plan vs q median -0.7 p 0.3599 mean personal time 48.2 q 47.9
+   sign vs q median 13.3 p 0.0 mean personal time 52.7 q 47.9
+   logit vs q median -2.6 p 0.4898 mean personal time 48.4 q 47.9
+   width vs q median 2.5 p 0.7922 mean personal time 48.2 q 47.9
+   q_greedy vs q median 0.3 p 0.5813 mean personal time 48.1 q 47.9
+hall3 200 nearest 91.6 width 83.2 logit 67.0 best 67.9 plan 80.5 sign 94.5 q 68.1 q_greedy 68.5 lb 56.2
+   plan vs q median 11.2 p 0.0 mean personal time 36.1 q 32.2
+   sign vs q median 26.5 p 0.0 mean personal time 38.1 q 32.2
+   logit vs q median -1.0 p 0.0822 mean personal time 32.2 q 32.2
+   width vs q median 14.8 p 0.0 mean personal time 37.7 q 32.2
+   q_greedy vs q median 0.0 p 0.2439 mean personal time 32.2 q 32.2
+lroom 200 nearest 73.7 width 73.8 logit 68.6 best 65.5 plan 71.0 sign 79.2 q 68.2 q_greedy 68.5 lb 56.1
+   plan vs q median 1.2 p 0.0243 mean personal time 32.9 q 32.3
+   sign vs q median 11.0 p 0.0 mean personal time 34.8 q 32.3
+   logit vs q median -0.8 p 0.8712 mean personal time 32.1 q 32.3
+   width vs q median 4.7 p 0.0 mean personal time 33.3 q 32.3
+   q_greedy vs q median -0.0 p 0.4889 mean personal time 32.3 q 32.3
+pillar 200 nearest 137.4 width 123.9 logit 101.7 best 101.7 plan 120.4 sign 108.0 q 106.6 q_greedy 106.3 lb 84.1
+   plan vs q median 13.8 p 0.0 mean personal time 54.9 q 48.7
+   sign vs q median 1.6 p 0.0243 mean personal time 51.2 q 48.7
+   logit vs q median -5.9 p 0.0012 mean personal time 48.4 q 48.7
+   width vs q median 17.1 p 0.0 mean personal time 57.0 q 48.7
+   q_greedy vs q median -0.3 p 0.5372 mean personal time 48.6 q 48.7
+blocked 200 nearest 123.9 width 103.7 logit 99.5 best 97.1 plan 118.8 sign 139.6 q 99.4 q_greedy 99.3 lb 84.0
+   plan vs q median 21.2 p 0.0 mean personal time 51.0 q 47.6
+   sign vs q median 10.6 p 0.0 mean personal time 51.2 q 47.6
+   logit vs q median -0.6 p 0.959 mean personal time 48.2 q 47.6
+   width vs q median 4.3 p 0.0048 mean personal time 49.3 q 47.6
+   q_greedy vs q median 0.2 p 0.7655 mean personal time 47.6 q 47.6
+asym 200 nearest 95.4 width 71.7 logit 69.0 best 70.2 plan 71.5 sign 114.2 q 73.4 q_greedy 73.1 lb 56.1
+   plan vs q median -1.4 p 0.1306 mean personal time 33.5 q 33.3
+   sign vs q median 23.1 p 0.0 mean personal time 40.5 q 33.3
+   logit vs q median -4.8 p 0.0002 mean personal time 33.2 q 33.3
+   width vs q median -2.2 p 0.0937 mean personal time 33.9 q 33.3
+   q_greedy vs q median 0.1 p 0.8451 mean personal time 33.3 q 33.3
+big4 200 nearest 46.3 width 47.4 logit 43.4 best 41.1 plan 46.4 sign 65.3 q 43.6 q_greedy 43.4 lb 31.1
+   plan vs q median 1.9 p 0.0114 mean personal time 19.3 q 19.0
+   sign vs q median 16.0 p 0.0 mean personal time 22.5 q 19.0
+   logit vs q median 0.2 p 0.4843 mean personal time 18.9 q 19.0
+   width vs q median 3.9 p 0.0004 mean personal time 22.0 q 19.0
+   q_greedy vs q median -0.5 p 0.271 mean personal time 19.0 q 19.0
+corridor 200 nearest 87.3 width 104.3 logit 59.9 best 59.3 plan 74.8 sign 114.2 q 66.6 q_greedy 66.9 lb 48.0
+   plan vs q median -3.4 p 0.8078 mean personal time 31.9 q 29.0
+   sign vs q median 48.3 p 0.0 mean personal time 50.0 q 29.0
+   logit vs q median -6.2 p 0.0 mean personal time 27.3 q 29.0
+   width vs q median 7.4 p 0.0016 mean personal time 44.1 q 29.0
+   q_greedy vs q median 0.2 p 0.1504 mean personal time 29.0 q 29.0
+furniture 200 nearest 128.2 width 103.4 logit 96.7 best 98.7 plan 99.2 sign 110.2 q 100.8 q_greedy 101.1 lb 84.0
+   plan vs q median -1.6 p 0.1579 mean personal time 47.2 q 47.8
+   sign vs q median 10.8 p 0.0 mean personal time 51.3 q 47.8
+   logit vs q median -3.8 p 0.001 mean personal time 47.4 q 47.8
+   width vs q median 2.8 p 0.2534 mean personal time 48.6 q 47.8
+   q_greedy vs q median 0.5 p 0.2579 mean personal time 47.8 q 47.8
+tower3 200 nearest 99.8 width 101.4 logit 97.7 best 99.0 plan 96.9 sign 100.9 q 98.7 q_greedy 98.7 lb 32.4
+   plan vs q median -1.3 p 0.0185 mean personal time 44.4 q 44.5
+   sign vs q median 2.3 p 0.0008 mean personal time 45.3 q 44.5
+   logit vs q median -0.2 p 0.2494 mean personal time 44.5 q 44.5
+   width vs q median 3.6 p 0.0062 mean personal time 46.4 q 44.5
+   q_greedy vs q median 0.0 p 0.7759 mean personal time 44.3 q 44.5
+towerasym 200 nearest 125.8 width 102.3 logit 101.2 best 100.2 plan 101.8 sign 108.3 q 106.1 q_greedy 106.7 lb 32.4
+   plan vs q median -5.6 p 0.0027 mean personal time 45.4 q 45.1
+   sign vs q median 2.4 p 0.003 mean personal time 46.5 q 45.1
+   logit vs q median -5.9 p 0.0003 mean personal time 45.1 q 45.1
+   width vs q median -4.4 p 0.0071 mean personal time 46.6 q 45.1
+   q_greedy vs q median 0.4 p 0.1155 mean personal time 45.2 q 45.1
+hall2 400 nearest 263.8 width 198.0 logit 193.5 best 189.3 plan 192.2 sign 213.8 q 192.3 q_greedy 192.6 lb 167.2
+   plan vs q median -0.7 p 0.685 mean personal time 93.5 q 94.5
+   sign vs q median 21.9 p 0.0 mean personal time 100.7 q 94.5
+   logit vs q median 0.2 p 0.6554 mean personal time 96.2 q 94.5
+   width vs q median 4.5 p 0.0128 mean personal time 95.3 q 94.5
+   q_greedy vs q median 0.2 p 0.2188 mean personal time 94.8 q 94.5
+hall3 400 nearest 180.0 width 158.2 logit 129.7 best 128.2 plan 155.4 sign 194.5 q 130.9 q_greedy 130.8 lb 111.6
+   plan vs q median 23.3 p 0.0 mean personal time 71.0 q 63.3
+   sign vs q median 64.2 p 0.0 mean personal time 80.0 q 63.3
+   logit vs q median -1.8 p 0.0859 mean personal time 62.9 q 63.3
+   width vs q median 23.6 p 0.0 mean personal time 73.7 q 63.3
+   q_greedy vs q median 0.0 p 0.5577 mean personal time 63.2 q 63.3
+pillar 400 nearest 276.8 width 252.7 logit 200.4 best 197.4 plan 248.8 sign 208.6 q 206.6 q_greedy 205.9 lb 167.2
+   plan vs q median 43.9 p 0.0 mean personal time 115.1 q 95.4
+   sign vs q median 2.4 p 0.0497 mean personal time 98.8 q 95.4
+   logit vs q median -7.4 p 0.0019 mean personal time 95.9 q 95.4
+   width vs q median 45.7 p 0.0 mean personal time 117.8 q 95.4
+   q_greedy vs q median -1.0 p 0.0671 mean personal time 95.3 q 95.4
+blocked 400 nearest 207.0 width 200.2 logit 192.6 best 192.9 plan 201.4 sign 212.0 q 194.9 q_greedy 194.8 lb 167.1
+   plan vs q median 3.8 p 0.0028 mean personal time 94.6 q 95.1
+   sign vs q median 16.8 p 0.0 mean personal time 99.5 q 95.1
+   logit vs q median -4.1 p 0.1386 mean personal time 95.0 q 95.1
+   width vs q median 6.1 p 0.0121 mean personal time 96.8 q 95.1
+   q_greedy vs q median -0.3 p 0.6732 mean personal time 94.9 q 95.1
+asym 400 nearest 194.3 width 135.2 logit 131.8 best 133.7 plan 135.4 sign 181.4 q 137.4 q_greedy 137.1 lb 111.5
+   plan vs q median -2.2 p 0.165 mean personal time 65.0 q 64.6
+   sign vs q median 34.7 p 0.0 mean personal time 74.7 q 64.6
+   logit vs q median -5.5 p 0.0002 mean personal time 63.4 q 64.6
+   width vs q median -3.4 p 0.0144 mean personal time 64.7 q 64.6
+   q_greedy vs q median -0.1 p 0.3546 mean personal time 64.6 q 64.6
+big4 400 nearest 87.3 width 88.5 logit 75.6 best 75.4 plan 84.8 sign 133.9 q 76.3 q_greedy 76.2 lb 61.2
+   plan vs q median 7.7 p 0.0 mean personal time 37.6 q 35.6
+   sign vs q median 56.5 p 0.0 mean personal time 45.7 q 35.6
+   logit vs q median -1.0 p 0.188 mean personal time 35.6 q 35.6
+   width vs q median 10.5 p 0.0 mean personal time 40.2 q 35.6
+   q_greedy vs q median -0.1 p 0.6266 mean personal time 35.6 q 35.6
+furniture 400 nearest 250.2 width 202.8 logit 192.3 best 192.2 plan 198.2 sign 211.0 q 193.4 q_greedy 194.5 lb 167.0
+   plan vs q median 3.6 p 0.0327 mean personal time 95.7 q 94.6
+   sign vs q median 17.2 p 0.0 mean personal time 99.4 q 94.6
+   logit vs q median 0.0 p 0.6808 mean personal time 94.7 q 94.6
+   width vs q median 8.0 p 0.0001 mean personal time 96.5 q 94.6
+   q_greedy vs q median 1.0 p 0.0037 mean personal time 95.1 q 94.6
+tower3 400 nearest 165.2 width 167.1 logit 161.3 best 162.1 plan 160.9 sign 165.3 q 163.1 q_greedy 163.4 lb 60.0
+   plan vs q median -1.5 p 0.0087 mean personal time 70.9 q 69.3
+   sign vs q median 1.8 p 0.0033 mean personal time 69.8 q 69.3
+   logit vs q median -1.9 p 0.023 mean personal time 69.1 q 69.3
+   width vs q median 1.9 p 0.0606 mean personal time 73.0 q 69.3
+   q_greedy vs q median 0.3 p 0.36 mean personal time 69.3 q 69.3
+towerasym 400 nearest 221.5 width 166.9 logit 162.4 best 164.0 plan 166.2 sign 177.0 q 173.1 q_greedy 173.3 lb 60.1
+   plan vs q median -8.5 p 0.0003 mean personal time 72.4 q 70.4
+   sign vs q median 4.3 p 0.0047 mean personal time 71.4 q 70.4
+   logit vs q median -10.7 p 0.0 mean personal time 69.7 q 70.4
+   width vs q median -5.4 p 0.0001 mean personal time 73.3 q 70.4
+   q_greedy vs q median -0.1 p 0.6325 mean personal time 70.4 q 70.4
+mean ratio to best response 200 nearest 1.27 width 1.158 logit 1.011 best 1.0 plan 1.103 sign 1.331 q 1.043 q_greedy 1.045
+mean ratio to best response 400 nearest 1.284 width 1.098 logit 1.002 best 1.0 plan 1.078 sign 1.237 q 1.022 q_greedy 1.023
+switches per person nearest 0.04 width 0.03 logit 3.88 best 3.78 plan 0.03 sign 10.04 q 2.78 q_greedy 2.79

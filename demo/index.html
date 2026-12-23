@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evacuation Q-learning lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact, made to be played with
+   IDEA the evacuation plan that hangs next to a door: white sheet, green exit sign, floor plan
+   PICTURE two live floor plans side by side, every person coloured by the door they are heading to
+   COLOUR white sheet, ink #15202b, exit-sign green #00843d leads, door hues blue amber magenta, red for a locked door
+   TYPE Barlow Condensed (sign lettering) + Barlow
+   LAYOUT laptop: green sign band, control row, two plans side by side, then test and training bands; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1316);--ink:light-dark(#15202b,#e6ecef);--mute:light-dark(#56636c,#9ba8af);--line:light-dark(#d6dde1,#2a343a);--panel:light-dark(#f2f6f3,#151c20);--floor:light-dark(#fbfcfb,#182024);--wall:light-dark(#26313a,#5d6b73);--wood:light-dark(#b58a5f,#8a6743);--green:light-dark(#00843d,#20b664);--d2:light-dark(#2160d4,#5b93f2);--d3:light-dark(#d98a00,#f0a92a);--d4:light-dark(#c0307f,#e463a8);--d5:light-dark(#0f8b8d,#3cc4c6);--d6:light-dark(#7a4fc4,#a786e8);--d7:light-dark(#8a5a2b,#c08a55);--d8:light-dark(#5d7a1f,#9cc24a);--stair:light-dark(#e4e0f2,#2b2840);--red:light-dark(#d7261e,#f0574f);--fire:light-dark(#e8590c,#ff7b2e);--smoke:light-dark(#3c3f42,#9a8f86);--none:light-dark(#9aa4ab,#6d7a81)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sign{background:var(--green);color:#fff;padding-block:18px}
+.sign .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.sign p{margin:0;font-size:17px;opacity:.95}
+.tools{padding-block:14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+label{font-size:15px;color:var(--mute);display:flex;align-items:center;gap:8px}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--d2);outline-offset:2px}
+button.go{background:var(--green);border-color:var(--green);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input[type=range]{accent-color:var(--green);width:130px;height:44px}
+.val{color:var(--ink);font-weight:600;min-width:2.5em;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:64px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.clock{font-family:"Barlow Condensed",sans-serif;font-size:34px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.map{position:relative;width:100%;margin-inline:auto;border-radius:4px;overflow:hidden;touch-action:none}
+.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stats{margin-top:10px;font-size:15px}
+.drow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:3px 0}
+.bar{height:12px;background:var(--panel);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--mute);font-size:14px;margin:6px 0 0}
+.panel{background:var(--panel)}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+.brow{display:grid;grid-template-columns:12em minmax(0,1fr) 5em;gap:10px;align-items:center;margin:6px 0}
+.brow .bar{height:20px;background:var(--bg)}
+.train{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px}
+#mini{max-width:380px}
+.fig{position:relative;min-height:300px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin:4px 0}
+.legend b{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:8px;margin:12px 0}
+.kv div{background:var(--bg);border-radius:4px;padding:8px 10px}
+.kv span{display:block;font-size:13px;color:var(--mute)}
+.kv strong{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-variant-numeric:tabular-nums}
+.pol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.pol table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.pol td,.pol th{padding:4px 2px;text-align:center;font-weight:500}
+.pol th{color:var(--mute);font-weight:400}
+.pol caption{text-align:left;font-size:14px;color:var(--mute);padding-bottom:4px}
+.scroll{overflow-x:auto}
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:16px}
+.about p{margin:4px 0 0;max-width:62ch}
+.about h3{margin:0;font-size:18px}
+#probe{display:none}
+#status{color:var(--ink);font-weight:600;min-height:1.5em}
+@media(max-width:820px){.plans,.bench,.train,.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.clock{font-size:28px}.brow{grid-template-columns:8.5em minmax(0,1fr) 4.2em}input[type=range]{width:100px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band sign"><div class="wrap">
+  <h1>Getting everyone out</h1>
+  <p>Same crowd, same room, two door-choice rules. Put furniture in the way, lock a door, or train Q-learning yourself.</p>
+</div></header>
+
+<section class="band tools"><div class="wrap row">
+  <label>Room <select id="room"></select></label>
+  <label>People <input type="range" id="crowd" min="25" max="500" step="25" value="200"><span class="val" id="crowdV">200</span></label>
+  <label title="times real time">Speed <input type="range" id="speed" min="0" max="5" step="1" value="3"><span class="val" id="speedV">8x</span></label>
+  <button class="go" id="play">Play</button>
+  <button id="reset">New crowd</button>
+  <label>Edit <span class="seg" id="tool"><button data-t="look" aria-pressed="true">Off</button><button data-t="block" aria-pressed="false">Blocks</button><button data-t="door" aria-pressed="false">Lock door</button><button data-t="fire" aria-pressed="false">Fire</button></span></label>
+  <label>Furniture <select id="frac"><option value="0.05">5 %</option><option value="0.1" selected>10 %</option></select></label>
+  <button id="addb">Scatter furniture</button>
+  <button id="clearb">Clear furniture</button>
+  <label>Smoke speed <select id="spread"><option value="0.1">0.1 m/s</option><option value="0.3" selected>0.3 m/s</option><option value="1">1 m/s</option></select></label>
+  <button id="nofire">No fire</button>
+  <label>Herding <input type="range" id="herd" min="0" max="0.8" step="0.2" value="0"><span class="val" id="herdV">0</span></label>
+</div></section>
+
+<main>
+<section class="band"><div class="wrap plans">
+  <div class="plan" id="pA"></div>
+  <div class="plan" id="pB"></div>
+</div>
+<p class="wrap note" id="status" role="status" aria-live="polite"></p>
+<p class="wrap note" id="hint">Colour of a person = the door they are heading to right now. Every edit restarts both runs with the same people. Edit: <b>Blocks</b> - drag on the floor to add or remove furniture. <b>Lock door</b> - click a door: it gets a dark X, and people only find out when they come within 2 m of it or a neighbour tells them. <b>Fire</b> - click the floor: nobody can go within 0.8 m of the fire (orange), a door within 2 m of it is blocked (dark X), routes avoid the 2 m around it, and smoke (grey, darker where it has been longer) spreads at the chosen speed; in smoke people walk 0.9 m/s instead of 1.3 and only see doors within 3.2 m. Herding = chance that a person takes the door most people around them are heading to. None of this was in training: the table learned in 3 plain rooms with furniture.</p>
+</section>
+
+<section class="band panel"><div class="wrap bench">
+  <div>
+    <h2>Test every rule on this layout</h2>
+    <p>One run can be lucky. This runs each rule on 10 different crowds of the chosen size, in the room as you edited it, and shows the mean time until the room is empty.</p>
+    <button class="go" id="bench">Run 10 crowds</button>
+    <p class="note" id="benchNote">Not run yet.</p>
+  </div>
+  <div id="benchOut"></div>
+</div></section>
+
+<section class="band"><div class="wrap train">
+  <div>
+    <h2>Train Q-learning here</h2>
+    <p>Each episode is a new crowd of 50 to 400 people in the current room, with new random furniture if the box is ticked. Everyone shares one table. Every 10 episodes the table is frozen and tested on 2 fixed crowds of the chosen size.</p>
+    <div class="row">
+      <label>Episodes <select id="eps"><option selected>100</option><option>500</option></select></label>
+      <label><input type="checkbox" id="rb" checked> random furniture</label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="go" id="train">Train</button>
+      <button id="use" disabled>Use this table</button>
+    </div>
+    <div class="kv">
+      <div><span>Episode</span><strong id="kE">0</strong></div>
+      <div><span>Temperature</span><strong id="kT">5.00</strong></div>
+      <div><span>Last test</span><strong id="kC">-</strong></div>
+    </div>
+    <div class="map" id="mini"><canvas></canvas></div>
+    <p class="note" id="miniNote">The episode being trained is drawn here.</p>
+  </div>
+  <div>
+    <div class="legend"><span><b style="background:var(--green)"></b>Q-learning, frozen test</span><span><b style="background:var(--ink)"></b>nearest door</span><span><b style="background:var(--red)"></b>best-response rule</span></div>
+    <div class="fig" id="curveBox"><canvas id="curve"></canvas></div>
+    <p class="note">Seconds until empty on the 2 test crowds. Lower is better.</p>
+    <div class="pol" id="pol"></div>
+    <p class="note" id="polNote">Chance to pick the second-best door in each state (temperature 0.5). Columns: estimated time of the best door minus the second-best, in steps. A dash = state never seen.</p>
+  </div>
+</div></section>
+
+<section class="band panel"><div class="wrap about">
+  <div><h3>The room</h3><p>A grid of 0.4 m cells; one step is 0.3 s. A person steps towards their door, more likely the shorter the walk. If two people want one cell, both wait with chance 0.3. A door cell lets its person out with chance 0.18 per step, about 1.3 people per second per metre of door, like a real door. In the buildings, upper floors only have doors to the stairs. On a stair cell a person makes a step with chance 0.4, about 0.5 m/s, and each stair ends in its own exit.</p></div>
+  <div><h3>The rules</h3><p>Nearest door walks to the closest open door. Random door picks any open door. Best-response picks the door with the smallest estimated exit time: walk + people ahead / door speed. Q-learning chooses between the best and the second-best door by that estimate.</p></div>
+  <div><h3>The learning</h3><p>State: the gap between the two estimates, whether I am heading to the best door, and how far I am from my door, and whether anyone is ahead of me at the best door (84 states). Reward: -1 per step inside. Every person decides every 5 steps and updates one shared table with alpha 0.1. Exploration is softmax, the temperature falls from 5 to 0.5.</p></div>
+</div></section>
+</main>
+<i id="probe"></i>
+
+<script src="model.js"></script>
+<script id="core">
+const KS = MODEL.KS, DT = MODEL.DT, CELL = MODEL.CELL, INF = 1000000;
+const GAP_BINS = MODEL.GAP_BINS, PHASE_BINS = MODEL.PHASE_BINS;
+
+function rng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function randint(r, n) { return Math.floor(r() * n); }
+function shuffle(a, r) {
+  for (let i = a.length - 1; i > 0; i--) { const j = randint(r, i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function digitize(x, bins) { let b = 0; while (b < bins.length && bins[b] <= x) b++; return b; }
+
+function bfs(walls, h, w, starts) {
+  const d = new Int32Array(h * w).fill(INF), q = new Int32Array(h * w);
+  let head = 0, tail = 0;
+  for (const s of starts) { d[s] = 0; q[tail++] = s; }
+  while (head < tail) {
+    const s = q[head++], r = (s / w) | 0, c = s - r * w;
+    const nb = [r > 0 ? s - w : -1, r < h - 1 ? s + w : -1, c > 0 ? s - 1 : -1, c < w - 1 ? s + 1 : -1];
+    for (const n of nb) if (n >= 0 && !walls[n] && d[n] > d[s] + 1) { d[n] = d[s] + 1; q[tail++] = n; }
+  }
+  return d;
+}
+
+// like bfs, but a step into a cell counts as cost[cell] steps (the queue can hold a cell more than once)
+function costField(walls, h, w, starts, cost) {
+  const d = new Int32Array(h * w).fill(INF), q = [];
+  for (const s of starts) { d[s] = 0; q.push(s); }
+  for (let head = 0; head < q.length; head++) {
+    const s = q[head], r = (s / w) | 0, c = s - r * w;
+    for (const n of [r > 0 ? s - w : -1, r < h - 1 ? s + w : -1, c > 0 ? s - 1 : -1, c < w - 1 ? s + 1 : -1])
+      if (n >= 0 && !walls[n] && d[n] > d[s] + cost[n]) { d[n] = d[s] + cost[n]; q.push(n); }
+  }
+  return d;
+}
+
+// same as sim.fire_room: nobody enters the cells within FIRE_R of the fire, a door with a cell within FIRE_NEAR of it
+// is too close and nobody uses it, a step within FIRE_NEAR counts FIRE_COST steps when people choose a route and a
+// door (walk); fields stay the plain walking distance
+function fireRoom(room, cell) {
+  const N = room.h * room.w, near = bfs(room.walls, room.h, room.w, [cell]);
+  const hot = new Uint8Array(N), walls = Uint8Array.from(room.walls), cost = new Int32Array(N), shut = new Array(room.K).fill(false);
+  for (let q = 0; q < N; q++) {
+    if (near[q] <= MODEL.FIRE_R) { hot[q] = 1; walls[q] = 1; }
+    if (room.door[q] >= 0 && near[q] <= MODEL.FIRE_NEAR) shut[room.door[q]] = true;
+    cost[q] = near[q] <= MODEL.FIRE_NEAR ? MODEL.FIRE_COST : 1;
+  }
+  for (let q = 0; q < N; q++) if (room.door[q] >= 0 && shut[room.door[q]]) walls[q] = 1;
+  const fields = [], walk = [];
+  for (let k = 0; k < room.K; k++) {
+    const cells = [];
+    for (let q = 0; q < N; q++) if (room.door[q] === k && !walls[q]) cells.push(q);
+    fields.push(bfs(walls, room.h, room.w, cells));
+    walk.push(costField(walls, room.h, room.w, cells, cost));
+  }
+  return Object.assign({}, room, { walls, fields, walk, hot, shut, smokeWalls: room.walls, spawn: room.spawn.filter(q => !hot[q]) });
+}
+
+// a fire there would leave someone without any open exit
+function fireTraps(room, cell) {
+  const fr = fireRoom(room, cell);
+  return room.spawn.some(s => !fr.hot[s] && !room.chars.some((ch, k) => !room.blocked[k] && !room.stairDoor[k] && fr.fields[k][s] < INF));
+}
+
+// digits are exits, letters are doors to the stairs; s = stair cell, l = landing in front of a stair door
+const GATES = "123456789abcdefgh";
+function isStair(ch) { return ch === "s" || ch === "l"; }
+
+function makeRoom(name, rows, blocked) {
+  const h = rows.length, w = rows[0].length, flat = rows.join(""), walls = new Uint8Array(h * w), door = new Int8Array(h * w).fill(-1);
+  const chars = [...GATES].filter(ch => flat.includes(ch)), K = chars.length, stairDoor = chars.map(ch => ch >= "a");
+  for (let s = 0; s < h * w; s++) {
+    if (flat[s] === "#") walls[s] = 1;
+    else if (chars.includes(flat[s])) door[s] = chars.indexOf(flat[s]);
+  }
+  const fields = [], widths = [], isB = [], p = [];
+  for (let k = 0; k < K; k++) {
+    const cells = [];
+    for (let s = 0; s < h * w; s++) if (door[s] === k) cells.push(s);
+    fields.push(bfs(walls, h, w, cells));
+    widths.push(cells.length);
+    isB.push((blocked || []).includes(+chars[k]));
+    p.push(isB[k] || stairDoor[k] ? 0 : MODEL.P_EXIT);
+  }
+  // people only start where an open exit can be reached
+  const spawn = [];
+  for (let s = 0; s < h * w; s++) {
+    if (walls[s] || door[s] >= 0 || isStair(flat[s])) continue;
+    if (fields.some((f, k) => !isB[k] && !stairDoor[k] && f[s] < INF)) spawn.push(s);
+  }
+  // walk = distance used to choose a door and a route; only a fire makes it differ from fields
+  const room = { name, rows, h, w, K, chars, stairDoor, walls, door, fields, walk: fields, widths, blocked: isB, p, p0: MODEL.P_EXIT, mu: MODEL.MU, spawn };
+  if (stairDoor.some(x => x)) {
+    // areas split by doors (each floor, each stair shaft); people only choose doors of their own area
+    const area = new Int32Array(h * w), nb = s => { const r = (s / w) | 0, c = s - r * w; return [r > 0 ? s - w : -1, r < h - 1 ? s + w : -1, c > 0 ? s - 1 : -1, c < w - 1 ? s + 1 : -1]; };
+    let label = 0;
+    for (let s0 = 0; s0 < h * w; s0++) {
+      if (walls[s0] || door[s0] >= 0 || area[s0]) continue;
+      label++;
+      const q = [s0]; area[s0] = label;
+      while (q.length) { const s = q.pop(); for (const n of nb(s)) if (n >= 0 && !walls[n] && door[n] < 0 && !area[n]) { area[n] = label; q.push(n); } }
+    }
+    const doorArea = new Array(K).fill(0), around = [];
+    for (let k = 0; k < K; k++) {
+      let up = 0, down = 0;
+      for (let s = 0; s < h * w; s++) if (door[s] === k) for (const n of nb(s)) {
+        if (n < 0 || walls[n] || door[n] >= 0) continue;
+        if (isStair(flat[n])) down = area[n]; else up = area[n];
+      }
+      // a stair door belongs to the floor in front of it, its cells already count as the stairs
+      doorArea[k] = stairDoor[k] ? up : up || down;
+      around.push(stairDoor[k] ? down : doorArea[k]);
+    }
+    for (let s = 0; s < h * w; s++) if (door[s] >= 0) area[s] = around[door[s]];
+    const go = new Float32Array(h * w);
+    for (let s = 0; s < h * w; s++) go[s] = flat[s] === "s" ? MODEL.STAIR_GO : door[s] >= 0 && stairDoor[door[s]] ? MODEL.P_EXIT : 1;
+    Object.assign(room, { area, doorArea, go, slow: true, floors: (h - 1) / 17 });
+  }
+  return room;
+}
+
+function addBlocks(rows, frac, r, locked) {
+  // furniture (2x2, 1x3, 3x1) until frac of the floor is covered; cells near doors stay free
+  // and every floor cell must still reach an open door
+  const h = rows.length, w = rows[0].length, g = rows.map(s => s.split(""));
+  const wallsOf = () => Uint8Array.from(g.flat(), ch => ch === "#");
+  const doors = [], open = [];
+  g.flat().forEach((ch, s) => { if (GATES.includes(ch)) { doors.push(s); if (ch <= "9" && !(locked || []).includes(+ch)) open.push(s); } });
+  const near = bfs(wallsOf(), h, w, doors);
+  const floor = g.flat().filter(ch => ch === ".").length, goal = frac * floor;
+  let placed = 0;
+  for (let tries = 0; tries < 3000 && placed < goal; tries++) {
+    const [bh, bw] = [[2, 2], [1, 3], [3, 1]][randint(r, 3)];
+    const r0 = 1 + randint(r, h - bh - 1), c0 = 1 + randint(r, w - bw - 1);
+    let ok = true;
+    for (let i = r0; i < r0 + bh; i++) for (let j = c0; j < c0 + bw; j++) if (g[i][j] !== "." || near[i * w + j] <= 2) ok = false;
+    if (!ok) continue;
+    for (let i = r0; i < r0 + bh; i++) for (let j = c0; j < c0 + bw; j++) g[i][j] = "#";
+    const d = bfs(wallsOf(), h, w, open);
+    if (g.flat().some((ch, s) => ch === "." && d[s] >= INF)) {
+      for (let i = r0; i < r0 + bh; i++) for (let j = c0; j < c0 + bw; j++) g[i][j] = ".";
+    } else placed += bh * bw;
+  }
+  return g.map(a => a.join(""));
+}
+
+function spawn(room, n, r) {
+  const cells = room.spawn.slice();
+  n = Math.min(n, cells.length);
+  for (let i = 0; i < n; i++) { const j = i + randint(r, cells.length - i); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+  return cells.slice(0, n);
+}
+
+function newEpisode(room, start, policy, r, Q, opt) {
+  opt = opt || {};
+  if (opt.fire) room = fireRoom(room, opt.fire[0]);
+  const n = start.length, K = room.K;
+  const e = {
+    room, policy, r, Q, n, K, t: 0, learn: !!opt.learn, temp: opt.temp || 0.5, alpha: 0.1, maxSteps: opt.maxSteps || 5000,
+    pos: Int32Array.from(start), alive: new Uint8Array(n).fill(1), occ: new Int32Array(room.h * room.w).fill(-1),
+    target: new Int8Array(n).fill(-1), phase: new Uint8Array(n), cap: room.widths.map(x => x * room.p0),
+    known: new Uint8Array(n * K), prevS: new Int16Array(n).fill(-1), prevA: new Uint8Array(n), prevT: new Int32Array(n),
+    exitT: new Int32Array(n).fill(-1), doorOut: new Array(K).fill(0), switches: 0, left: n, done: false,
+    moved: new Array(K).fill(0), passed: new Array(K).fill(0), herd: opt.herd || 0,
+    fire: opt.fire || null, inSmoke: new Uint8Array(n), smokePS: 0, fresh: new Uint8Array(n)
+  };
+  // fire: [cell, cells per step]; smokeD = walking distance from the fire
+  if (e.fire) e.smokeD = bfs(room.smokeWalls, room.h, room.w, [e.fire[0]]);
+  for (let i = 0; i < n; i++) {
+    e.occ[e.pos[i]] = i;
+    e.phase[i] = randint(r, 5);
+    // a door that cannot be reached at all is treated like a locked door everybody knows about
+    for (let k = 0; k < K; k++) if (room.fields[k][e.pos[i]] >= INF) e.known[i * K + k] = 1;
+    if (room.slow) for (let k = 0; k < K; k++) if (room.doorArea[k] !== room.area[e.pos[i]]) e.known[i * K + k] = 1;
+  }
+  return e;
+}
+
+function lowerCount(a, x) {
+  let lo = 0, hi = a.length;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] < x) lo = m + 1; else hi = m; }
+  return lo;
+}
+
+function update(Q, us, ua, ut, alpha) {
+  // many agents can hit the same (s, a) in one step: use their mean TD error
+  const sum = new Map(), cnt = new Map();
+  for (let j = 0; j < us.length; j++) {
+    const key = us[j] * 2 + ua[j];
+    sum.set(key, (sum.get(key) || 0) + ut[j]);
+    cnt.set(key, (cnt.get(key) || 0) + 1);
+  }
+  for (const [key, v] of sum) Q[key >> 1][key & 1] += alpha * v / cnt.get(key);
+}
+
+function step(e) {
+  if (e.done) return true;
+  const { room, r, n, K, pos, alive, occ, target, known, cap } = e, t = e.t, w = room.w;
+  const queue = new Array(K).fill(false), out = new Array(K).fill(0), gone = [];
+  for (let i = 0; i < n; i++) {
+    if (!alive[i]) continue;
+    const k = room.door[pos[i]];
+    if (k < 0) continue;
+    queue[k] = true;
+    if (r() < room.p[k]) gone.push(i);
+  }
+  const us = [], ua = [], ut = [];
+  for (const i of gone) {
+    const k = room.door[pos[i]];
+    alive[i] = 0; occ[pos[i]] = -1; e.exitT[i] = t; out[k]++; e.doorOut[k]++; e.left--;
+    if (e.learn && e.prevS[i] >= 0) { us.push(e.prevS[i]); ua.push(e.prevA[i]); ut.push(-(t - e.prevT[i]) - e.Q[e.prevS[i]][e.prevA[i]]); }
+  }
+  // door speed estimate only changes while someone stands in the door; for stairs "out" = people who stepped off the stair door
+  for (let k = 0; k < K; k++) { if (queue[k]) cap[k] = 0.9 * cap[k] + 0.1 * (out[k] + e.moved[k]); cap[k] = Math.max(cap[k], 0.01); }
+  if (e.left === 0) { if (e.learn) update(e.Q, us, ua, ut, e.alpha); e.done = true; return true; }
+
+  for (let k = 0; k < K; k++) {
+    if (!room.blocked[k]) continue;
+    const f = room.fields[k], tell = new Uint8Array(room.h * w);
+    for (let i = 0; i < n; i++) if (alive[i] && f[pos[i]] <= 5) known[i * K + k] = 1;
+    // people tell their neighbours that the door is locked
+    for (let i = 0; i < n; i++) {
+      if (!alive[i] || !known[i * K + k]) continue;
+      for (const dr of [-w, 0, w]) for (const dc of [-1, 0, 1]) { const s = pos[i] + dr + dc; if (s >= 0 && s < tell.length) tell[s] = 1; }
+    }
+    for (let i = 0; i < n; i++) if (alive[i] && tell[pos[i]]) known[i * K + k] = 1;
+  }
+
+  const due = [];
+  for (let i = 0; i < n; i++) {
+    if (!alive[i]) continue;
+    if (((t - e.phase[i]) % 5 + 5) % 5 === 0 || target[i] < 0 || known[i * K + target[i]]) due.push(i);
+  }
+  if (due.length) {
+    let ahead = null;
+    if (e.policy !== "nearest" && e.policy !== "random") {
+      ahead = [];
+      for (let k = 0; k < K; k++) {
+        const f = room.walk[k], a = [];
+        for (let i = 0; i < n; i++) if (alive[i] && target[i] === k) a.push(f[pos[i]]);
+        ahead.push(a.sort((x, y) => x - y));
+      }
+    }
+    const old = target.slice(), lost = new Uint8Array(n);
+    for (const i of due) {
+      let nw;
+      // in smoke you only see doors close to you; if you see none you keep going
+      let blind = e.fire && e.inSmoke[i];
+      if (blind) {
+        let any = false;
+        for (let k = 0; k < K; k++) if (!known[i * K + k] && room.fields[k][pos[i]] <= MODEL.VIS) any = true;
+        if (!any) { blind = false; lost[i] = 1; }
+      }
+      const hidden = k => known[i * K + k] || (blind && room.fields[k][pos[i]] > MODEL.VIS);
+      if (e.policy === "random") {
+        nw = target[i];
+        if (nw < 0 || known[i * K + nw]) {
+          const ok = [];
+          for (let k = 0; k < K; k++) if (!known[i * K + k]) ok.push(k);
+          nw = ok.length ? ok[randint(r, ok.length)] : 0;
+        }
+      } else if (e.policy === "nearest") {
+        let bd = Infinity; nw = 0;
+        for (let k = 0; k < K; k++) { const d = hidden(k) ? INF : room.walk[k][pos[i]]; if (d < bd) { bd = d; nw = k; } }
+      } else {
+        // estimated exit time: walk + people ahead / door speed
+        const th = [];
+        for (let k = 0; k < K; k++) {
+          const d = room.walk[k][pos[i]];
+          th.push(hidden(k) ? Infinity : d + lowerCount(ahead[k], d) / cap[k]);
+        }
+        let best = 0;
+        for (let k = 1; k < K; k++) if (th[k] < th[best]) best = k;
+        if (e.policy === "best") nw = best;
+        else {
+          let second = -1;
+          for (let k = 0; k < K; k++) if (k !== best && (second < 0 || th[k] < th[second])) second = k;
+          if (second < 0 || th[second] === Infinity) second = best;
+          let gap = best === second ? 0 : th[best] - th[second];
+          if (Number.isNaN(gap)) gap = 0;
+          gap = Math.max(-100, Math.min(100, gap));
+          const goal = target[i] >= 0 ? target[i] : best;
+          const s = ((digitize(gap, GAP_BINS) * 2 + (target[i] === best ? 1 : 0)) * 3 + digitize(room.walk[goal][pos[i]], PHASE_BINS)) * 2 +
+            (th[best] > room.walk[best][pos[i]] ? 1 : 0);
+          const q = e.Q[s], m = Math.max(q[0], q[1]);
+          const z0 = Math.exp((q[0] - m) / e.temp), z1 = Math.exp((q[1] - m) / e.temp);
+          const a = r() < z1 / (z0 + z1) ? 1 : 0;
+          nw = a ? second : best;
+          if (e.learn) {
+            if (e.prevS[i] >= 0) {
+              us.push(e.prevS[i]); ua.push(e.prevA[i]);
+              ut.push(-(t - e.prevT[i]) + m - e.Q[e.prevS[i]][e.prevA[i]]);
+            }
+            e.prevS[i] = s; e.prevA[i] = a; e.prevT[i] = t;
+          }
+        }
+      }
+      if (lost[i] && target[i] >= 0 && !known[i * K + target[i]]) nw = target[i];
+      if (e.herd > 0) {
+        // herding: with chance herd take the most common door of the people up to 2 cells away
+        const votes = new Array(K).fill(0), pr = (pos[i] / w) | 0, pc = pos[i] - pr * w;
+        for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) {
+          const rr = pr + a, cc = pc + b;
+          if ((a || b) && rr >= 0 && rr < room.h && cc >= 0 && cc < w) { const o = occ[rr * w + cc]; if (o >= 0 && old[o] >= 0 && !known[i * K + old[o]]) votes[old[o]]++; }
+        }
+        let top = 0;
+        for (let k = 1; k < K; k++) if (votes[k] > votes[top]) top = k;
+        if (votes[top] > 0 && r() < e.herd) nw = top;
+      }
+      // a new choice right after reaching a new floor or stair is not a change of mind
+      if (target[i] >= 0 && nw !== target[i] && !e.fresh[i]) e.switches++;
+      e.fresh[i] = 0;
+      target[i] = nw;
+    }
+  }
+  if (e.learn) update(e.Q, us, ua, ut, e.alpha);
+  if (e.fire) for (let i = 0; i < n; i++) {
+    e.inSmoke[i] = e.smokeD[pos[i]] <= t * e.fire[1] ? 1 : 0;
+    if (alive[i] && e.inSmoke[i]) e.smokePS += DT;
+  }
+  const before = room.slow ? pos.slice() : null;
+  move(e);
+  if (room.slow) {
+    // people who stepped off a stair door; anyone in a new area only knows that area's doors
+    e.moved.fill(0);
+    for (let i = 0; i < n; i++) {
+      if (!alive[i]) continue;
+      const k = room.door[before[i]];
+      if (k >= 0 && room.door[pos[i]] !== k) { e.moved[k]++; e.passed[k]++; }
+      if (room.area[pos[i]] !== room.area[before[i]]) {
+        for (let j = 0; j < K; j++) known[i * K + j] = room.doorArea[j] !== room.area[pos[i]] ? 1 : 0;
+        e.fresh[i] = 1;
+      }
+    }
+  }
+  e.t++;
+  if (e.t >= e.maxSteps) e.done = true;
+  return e.done;
+}
+
+function move(e) {
+  const { room, r, n, pos, alive, occ, target } = e, w = room.w, h = room.h, walls = room.walls;
+  const idx = [];
+  for (let i = 0; i < n; i++) if (alive[i]) idx.push(i);
+  const m = idx.length;
+  const choice = new Int8Array(m), wants = new Int32Array(n).fill(-1), cells = new Int32Array(m * 5), wg = [0, 0, 0, 0, 0];
+  const dr = [0, -1, 1, 0, 0], dc = [0, 0, 0, -1, 1];
+  for (let j = 0; j < m; j++) {
+    const i = idx[j], p = pos[i], f = room.walk[target[i]], pr = (p / w) | 0, pc = p - pr * w, d0 = f[p];
+    let total = 0, bestK = 1, bestW = Infinity;
+    for (let k = 0; k < 5; k++) {
+      const rr = Math.min(Math.max(pr + dr[k], 0), h - 1), cc = Math.min(Math.max(pc + dc[k], 0), w - 1), q = rr * w + cc;
+      cells[j * 5 + k] = q;
+      const d = Math.max(Math.min(f[q] - d0, 5), -5);
+      wg[k] = k === 0 || (!walls[q] && occ[q] < 0) ? Math.exp(-KS * d) : 0;
+      total += wg[k];
+      if (k > 0) { const wk = walls[q] ? 5 : d; if (wk < bestW) { bestW = wk; bestK = k; } }
+    }
+    const u = r() * total;
+    let acc = 0;
+    for (let k = 0; k < 5; k++) { acc += wg[k]; if (acc > u) { choice[j] = k; break; } }
+    if (bestW < 0) wants[i] = cells[j * 5 + bestK];
+  }
+  // counterflow: two people who want each other's cell swap places, otherwise crowds lock up
+  const swapped = new Uint8Array(n), pairs = [];
+  for (let j = 0; j < m; j++) {
+    const i = idx[j];
+    if (wants[i] < 0) continue;
+    const o = occ[wants[i]];
+    if (o > i && wants[o] === pos[i]) pairs.push([i, o]);
+  }
+  for (const [a, b] of pairs) {
+    const pa = pos[a], pb = pos[b];
+    pos[a] = pb; pos[b] = pa; occ[pb] = a; occ[pa] = b; swapped[a] = swapped[b] = 1;
+  }
+  const movers = [];
+  // stairs and smoke: a step only happens with chance go
+  const goOf = i => (room.slow ? room.go[pos[i]] : 1) * (e.fire && e.inSmoke[i] ? MODEL.SMOKE_GO : 1);
+  for (let j = 0; j < m; j++) if (choice[j] > 0 && !swapped[idx[j]] && (!(room.slow || e.fire) || r() < goOf(idx[j]))) movers.push(j);
+  shuffle(movers, r);
+  const claim = new Map();
+  for (const j of movers) {
+    const q = cells[j * 5 + choice[j]], c = claim.get(q);
+    if (c) c[1]++; else claim.set(q, [j, 1]);
+  }
+  // Kirchner friction: a contested cell stays empty with chance mu, else one random winner
+  for (const [q, [j, count]] of claim) {
+    if (count > 1 && r() < room.mu) continue;
+    const i = idx[j];
+    occ[pos[i]] = -1; occ[q] = i; pos[i] = q;
+  }
+}
+
+function runEpisode(room, start, policy, seed, Q, opt) {
+  const e = newEpisode(room, start, policy, rng(seed), Q, opt);
+  while (!step(e)) {}
+  return e;
+}
+</script>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const NAMES = { hall2: "2-door hall (training room)", hall3: "3-door hall (training room)", lroom: "L-shaped room (training room)", pillar: "Pillar at the door", blocked: "One door locked", asym: "Wide and narrow door", big4: "Big hall, 4 doors", corridor: "Corridor", furniture: "Furnished 2-door hall",
+  hall6: "Big hall, 6 doors", hall8: "Big hall, 8 doors", tower2: "2 floors with stairs", tower3: "3 floors with stairs", towerasym: "3 floors, narrow and wide stairs" };
+const ORDER = ["hall2", "hall3", "lroom", "asym", "pillar", "blocked", "big4", "corridor", "furniture", "hall6", "hall8", "tower2", "tower3", "towerasym"];
+const METHODS = { nearest: "Nearest door", random: "Random door", best: "Best-response rule", q: "Q-learning (saved table)", qlive: "Q-learning (trained here)" };
+const HUES = ["green", "d2", "d3", "d4", "d5", "d6", "d7", "d8"];
+const SPEEDS = [1, 2, 4, 8, 16, 32];   // times real time
+const SIZES = [50, 100, 200, 300, 400];
+const copyQ = Q => Q.map(q => q.slice());
+
+let layout, room, start, seed = 1, playing = false, acc = 0, last = 0, tool = "look", paint = null, resume = false, job = null, liveQ = null, colors = {}, fireHot = null, fireShut = null;
+const panels = [{ id: "pA", method: "nearest" }, { id: "pB", method: "q" }];
+
+function readColors() {
+  const p = $("probe"), out = {};
+  for (const v of ["bg", "ink", "mute", "line", "panel", "floor", "wall", "wood", "green", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "stair", "red", "none", "fire", "smoke"]) {
+    p.style.color = "var(--" + v + ")";
+    p.style.display = "block";
+    out[v] = getComputedStyle(p).color;
+  }
+  p.style.display = "none";
+  out.door = HUES.map(v => out[v]);
+  colors = out;
+}
+
+function capN(n) { return Math.min(n, Math.floor(0.55 * room.spawn.length)); }
+
+function loadRoom(name) {
+  const m = MODEL.rooms[name];
+  layout = { name, rows: m.rows.slice(), base: m.base, blocked: m.blocked.slice(), fire: -1 };
+  $("benchOut").innerHTML = ""; $("benchNote").textContent = "Not run yet."; say("");
+  rebuild();
+}
+
+function rebuild() {
+  room = makeRoom(layout.name, layout.rows, layout.blocked);
+  if (layout.fire >= 0 && (room.walls[layout.fire] || fireTraps(room, layout.fire))) {
+    layout.fire = -1;
+    say("The fire was removed: furniture covered it or it would trap people.");
+  }
+  reset(false);
+  if (!job) drawMini(null);
+}
+
+function say(text) { $("status").textContent = text; }
+
+// people only start where the fire lets them stand
+function spawnRoom() { return layout.fire >= 0 ? fireRoom(room, layout.fire) : room; }
+
+function reset(newSeed) {
+  if (newSeed) seed++;
+  const n = capN(+$("crowd").value);
+  const sr = spawnRoom();
+  fireHot = layout.fire >= 0 ? sr.hot : null;
+  fireShut = layout.fire >= 0 ? sr.shut : null;
+  start = spawn(sr, n, rng(1000 + seed));
+  for (const p of panels) p.ep = newEpisode(room, start, policyOf(p.method), rng(seed), tableFor(p.method), episodeOpt());
+  $("crowdV").textContent = n;
+  draw();
+}
+
+// an edit pauses the run; it goes on by itself if it was playing
+function goOn() {
+  if (resume) { playing = true; $("play").textContent = "Pause"; }
+  resume = false;
+}
+
+function policyOf(m) { return m === "qlive" ? "q" : m; }
+
+function episodeOpt() {
+  const opt = { herd: +$("herd").value };
+  if (layout.fire >= 0 && !room.walls[layout.fire]) opt.fire = [layout.fire, +$("spread").value * DT / CELL];
+  return opt;
+}
+
+function tableFor(method) {
+  if (method === "q") return copyQ(MODEL.Q);
+  if (method === "qlive") return copyQ(liveQ || MODEL.Q);
+  return null;
+}
+
+function buildPanels() {
+  for (const p of panels) {
+    const el = $(p.id);
+    el.innerHTML = '<div class="phead"><select aria-label="Rule"></select><span class="clock">0.0 s</span></div>' +
+      '<div class="map"><canvas></canvas></div><div class="stats"></div>';
+    p.sel = el.querySelector("select"); p.clock = el.querySelector(".clock"); p.map = el.querySelector(".map");
+    p.canvas = el.querySelector("canvas"); p.stats = el.querySelector(".stats");
+    p.sel.innerHTML = Object.entries(METHODS).map(([k, v]) => '<option value="' + k + '"' + (k === "qlive" ? " disabled" : "") + ">" + (k === "qlive" ? v + ": train below first" : v) + "</option>").join("");
+    p.sel.value = p.method;
+    p.sel.addEventListener("change", () => { p.method = p.sel.value; reset(false); });
+    p.map.addEventListener("pointerdown", ev => edit(ev, p, true));
+    p.map.addEventListener("pointermove", ev => { if (paint !== null) edit(ev, p, false); });
+  }
+  window.addEventListener("pointerup", () => { if (paint !== null) { paint = null; rebuild(); goOn(); } });
+}
+
+function cellAt(ev, p) {
+  const b = p.canvas.getBoundingClientRect();
+  const c = Math.floor((ev.clientX - b.left) / b.width * room.w), r = Math.floor((ev.clientY - b.top) / b.height * room.h);
+  return r >= 0 && r < room.h && c >= 0 && c < room.w ? [r, c] : null;
+}
+
+function setCell(r, c, ch) {
+  const row = layout.rows[r];
+  layout.rows[r] = row.slice(0, c) + ch + row.slice(c + 1);
+}
+
+function edit(ev, p, down) {
+  if (tool === "look") return;
+  const rc = cellAt(ev, p);
+  if (!rc) return;
+  const [r, c] = rc, ch = layout.rows[r][c];
+  if (down) { resume = resume || playing; say(""); }
+  playing = false; $("play").textContent = "Play";
+  if (tool === "fire" && down) {
+    const q = r * room.w + c;
+    if (layout.fire === q) { layout.fire = -1; reset(false); goOn(); return; }
+    if (ch !== "." && ch !== "l") { say("A fire can only start on the floor."); goOn(); return; }
+    if (fireTraps(room, q)) { say("A fire there would trap people with no open exit, so pick another spot."); goOn(); return; }
+    layout.fire = q;
+    reset(false); goOn();
+    return;
+  }
+  if (tool === "door" && down) {
+    if (ch < "1" || ch > "9") { say(ch >= "a" && ch <= "h" ? "Only exits to the outside can be locked, not the doors to the stairs." : "Click a door to lock or unlock it."); goOn(); return; }
+    const k = +ch, i = layout.blocked.indexOf(k), id = room.chars.indexOf(ch);
+    // the area in front of this door must keep another open exit
+    const others = room.chars.filter((c2, j) => j !== id && !room.stairDoor[j] && !room.blocked[j] && (!room.slow || room.doorArea[j] === room.doorArea[id]));
+    if (i >= 0) layout.blocked.splice(i, 1);
+    else if (!others.length) { say("This door is the only way out from its area, so it has to stay open."); goOn(); return; }
+    else {
+      const locked = layout.blocked.concat([k]);
+      if (layout.fire >= 0 && fireTraps(makeRoom(layout.name, layout.rows, locked), layout.fire)) { say("With the fire, locking this door would trap people."); goOn(); return; }
+      layout.blocked = locked;
+    }
+    rebuild(); goOn();
+    return;
+  }
+  if (tool !== "block") return;
+  if (down) { ev.preventDefault(); paint = ch === "." ? "#" : "."; }
+  // a block on the fire puts the fire out
+  if (paint === "#" && ch === "." && layout.fire === r * room.w + c) layout.fire = -1;
+  // only floor cells can get a block, and only added blocks can be removed
+  if (paint === "#" && ch === ".") setCell(r, c, "#");
+  if (paint === "." && ch === "#" && layout.base[r][c] === ".") setCell(r, c, ".");
+  if (paint === "." && ch === "#" && layout.name === "furniture") setCell(r, c, layout.base[r][c]);
+  room = makeRoom(layout.name, layout.rows, layout.blocked);
+  for (const q of panels) q.ep = null;
+  draw();
+}
+
+function fit(canvas, box, h, w) {
+  box.style.aspectRatio = w + " / " + h;
+  // tall buildings: keep the whole map on the screen
+  if (box !== $("mini")) box.style.maxWidth = "calc((100vh - 230px) * " + (w / h).toFixed(3) + ")";
+  const dpr = window.devicePixelRatio || 1, W = box.clientWidth, H = box.clientHeight;
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  }
+  const g = canvas.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [g, W / w];
+}
+
+// cell rectangles that meet exactly, so half-transparent smoke shows no grid lines
+function cellRect(g, s, r, c) {
+  const x0 = Math.round(c * s), y0 = Math.round(r * s);
+  g.fillRect(x0, y0, Math.round((c + 1) * s) - x0, Math.round((r + 1) * s) - y0);
+}
+
+function drawRoom(canvas, box, rm, base, e, showFire) {
+  const [g, s] = fit(canvas, box, rm.h, rm.w);
+  const hot = e ? (e.fire ? e.room.hot : null) : (showFire ? fireHot : null);
+  g.fillStyle = colors.floor;
+  g.fillRect(0, 0, rm.w * s, rm.h * s);
+  for (let r = 0; r < rm.h; r++) for (let c = 0; c < rm.w; c++) {
+    const q = r * rm.w + c, k = rm.door[q];
+    if (hot && hot[q] && k < 0) continue;
+    if (rm.walls[q] && k < 0) { g.fillStyle = base && base[r][c] === "." ? colors.wood : colors.wall; g.fillRect(c * s, r * s, s + 0.5, s + 0.5); }
+    else if (isStair(rm.rows[r][c])) {
+      // stairs: tinted, with a line for each step
+      g.fillStyle = colors.stair; g.fillRect(c * s, r * s, s + 0.5, s + 0.5);
+      if (rm.rows[r][c] === "s") { g.fillStyle = colors.line; g.fillRect(c * s, r * s + s * 0.8, s + 0.5, Math.max(1, s * 0.12)); }
+    }
+    else if (k >= 0) {
+      // a locked door keeps its colour (people may still be heading there) and gets a dark X
+      g.fillStyle = colors.door[k];
+      g.fillRect(c * s, r * s, s + 0.5, s + 0.5);
+      if (rm.blocked[k] || (rm.shut && rm.shut[k]) || (!e && showFire && fireShut && fireShut[k])) {
+        g.strokeStyle = "#111"; g.lineWidth = Math.max(1.5, s / 4);
+        g.beginPath(); g.moveTo(c * s + s * .2, r * s + s * .2); g.lineTo(c * s + s * .8, r * s + s * .8);
+        g.moveTo(c * s + s * .8, r * s + s * .2); g.lineTo(c * s + s * .2, r * s + s * .8); g.stroke();
+      }
+    }
+  }
+  if (e && e.fire) {
+    // smoke: darker where it has been longer
+    g.fillStyle = colors.smoke;
+    const front = e.t * e.fire[1];
+    for (let q = 0; q < rm.h * rm.w; q++) {
+      const age = front - e.smokeD[q];
+      if (age < 0 || e.room.smokeWalls[q] || (hot && hot[q])) continue;
+      g.globalAlpha = Math.min(0.15 + 0.03 * age, 0.55);
+      cellRect(g, s, (q / rm.w) | 0, q % rm.w);
+    }
+    g.globalAlpha = 1;
+  }
+  if (hot) {
+    g.fillStyle = colors.fire;
+    for (let q = 0; q < rm.h * rm.w; q++) if (hot[q] && rm.door[q] < 0 && !(e ? e.room.smokeWalls[q] : rm.walls[q])) cellRect(g, s, (q / rm.w) | 0, q % rm.w);
+    const f = e ? e.fire[0] : layout.fire, fr = (f / rm.w) | 0, fc = f - fr * rm.w;
+    g.fillStyle = "#8a0000"; g.beginPath(); g.moveTo(fc * s + s / 2, fr * s - s * 0.3); g.lineTo(fc * s + s * 1.2, fr * s + s * 1.1); g.lineTo(fc * s - s * 0.2, fr * s + s * 1.1); g.fill();
+  }
+  if (s >= 6) {
+    // door names, as in the stats under the map; floor names in towers
+    g.font = "600 " + Math.round(Math.max(9, s * 1.1)) + "px Barlow, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    for (let k = 0; k < rm.K; k++) {
+      let sr = 0, sc = 0, cnt = 0;
+      for (let q = 0; q < rm.h * rm.w; q++) if (rm.door[q] === k) { sr += (q / rm.w) | 0; sc += q % rm.w; cnt++; }
+      g.fillStyle = "#fff"; g.fillText(rm.chars[k], (sc / cnt + 0.5) * s, (sr / cnt + 0.5) * s);
+    }
+    if (rm.slow) {
+      g.textAlign = "left"; g.fillStyle = "#fff";
+      for (let b = 0; b < rm.floors; b++) g.fillText(b === rm.floors - 1 ? "ground floor" : "floor " + (rm.floors - b), s * 1.5, (b * 17 + 0.5) * s);
+    }
+  }
+  if (!e) return;
+  const rad = Math.max(1.2, s * 0.4);
+  for (let k = -1; k < rm.K; k++) {
+    g.fillStyle = k < 0 ? colors.none : colors.door[k];
+    g.beginPath();
+    for (let i = 0; i < e.n; i++) {
+      if (!e.alive[i] || e.target[i] !== k) continue;
+      const p = e.pos[i], r = (p / rm.w) | 0, c = p - r * rm.w;
+      g.moveTo(c * s + s / 2 + rad, r * s + s / 2);
+      g.arc(c * s + s / 2, r * s + s / 2, rad, 0, 7);
+    }
+    g.fill();
+  }
+}
+
+function draw() {
+  for (const p of panels) {
+    const e = p.ep, rm = e ? e.room : room;
+    drawRoom(p.canvas, p.map, rm, layout.base, e, true);
+    if (!e) { p.clock.textContent = "editing"; p.stats.innerHTML = ""; continue; }
+    p.clock.textContent = (e.t * DT).toFixed(1) + " s";
+    let html = rm.widths.map((wd, k) => {
+      const v = rm.stairDoor[k] ? e.passed[k] : e.doorOut[k];
+      return '<div class="drow"><span>' + (rm.stairDoor[k] ? "Stairs " + rm.chars[k] : "Exit " + rm.chars[k]) + " (" + (wd * CELL).toFixed(1) + " m)</span>" +
+        '<div class="bar"><i style="width:' + (100 * v / e.n).toFixed(1) + "%;background:var(--" + HUES[k] + ')"></i></div>' +
+        '<span class="num">' + (rm.blocked[k] ? "locked" : rm.shut && rm.shut[k] ? "fire" : v) + "</span></div>";
+    }).join("");
+    if (rm.slow) {
+      // people on each floor, counted by the row they stand on; stairs counted apart
+      const per = new Array(rm.floors + 1).fill(0);
+      for (let i = 0; i < e.n; i++) {
+        if (!e.alive[i]) continue;
+        const q = e.pos[i], r = (q / rm.w) | 0;
+        if (isStair(rm.rows[r][q - r * rm.w]) || rm.door[q] >= 0) per[0]++;
+        else per[rm.floors - (((r - 1) / 17) | 0)]++;
+      }
+      html += '<p class="note">' + per.slice(1).map((v, f) => (f ? "floor " + (f + 1) : "ground floor") + ": " + v).reverse().join(", ") + ", on the stairs: " + per[0] + "</p>";
+    }
+    const msg = e.done ? (e.left ? "Stopped at 5000 steps, " + e.left + " still inside." : "Empty after " + (e.t * DT).toFixed(1) + " s.")
+      : e.left + " of " + e.n + " still inside.";
+    html += '<p class="note">' + msg + " Door changes per person: " + (e.switches / e.n).toFixed(2) + "</p>";
+    if (e.fire) {
+      let now = 0;
+      for (let i = 0; i < e.n; i++) if (e.alive[i] && e.inSmoke[i]) now++;
+      html += '<p class="note">In smoke now: ' + now + ". Person-seconds spent in smoke: " + Math.round(e.smokePS) + "</p>";
+    }
+    p.stats.innerHTML = html;
+  }
+}
+
+function loop(now) {
+  // simulated steps follow the clock: at 1x one step (0.3 s) takes 0.3 s
+  const dt = last ? Math.min(now - last, 100) : 0;
+  last = now;
+  if (playing) {
+    acc += SPEEDS[+$("speed").value] * dt / 1000 / DT;
+    while (acc >= 1) {
+      acc--;
+      for (const p of panels) if (p.ep) step(p.ep);
+    }
+    if (panels.every(p => !p.ep || p.ep.done)) { playing = false; $("play").textContent = "Play"; }
+    draw();
+  }
+  if (job) {
+    const t0 = performance.now();
+    while (performance.now() - t0 < 14) {
+      const r = job.gen.next();
+      if (r.done) { job.end(); job = null; break; }
+      if (r.value) job.last = r.value;
+    }
+    if (job) job.frame();
+  }
+  requestAnimationFrame(loop);
+}
+
+// test every rule on 10 crowds
+function* benchGen(out) {
+  // a copy of the room and the options at the start, so editing or changing the room during the run changes nothing
+  const n = capN(+$("crowd").value), list = ["nearest", "random", "best", "q"].concat(liveQ ? ["qlive"] : []);
+  const rm = room, sr = spawnRoom(), opt = episodeOpt(), label = benchLabel();
+  let done = 0;
+  for (const m of list) {
+    const ms = [];
+    for (let j = 0; j < 10; j++) {
+      const e = newEpisode(rm, spawn(sr, n, rng(5000 + j)), policyOf(m), rng(j), tableFor(m), opt);
+      while (!step(e)) if (e.t % 25 === 0) yield null;
+      ms.push(e.t * DT);
+      done++;
+      $("benchNote").textContent = "Running: " + done + " of " + list.length * 10 + " runs.";
+    }
+    out.push([m, ms.reduce((a, b) => a + b) / ms.length, Math.min(...ms), Math.max(...ms)]);
+    showBench(out, n, label);
+  }
+}
+
+function benchLabel() {
+  const m = MODEL.rooms[layout.name], extra = [];
+  if (layout.rows.join("") !== m.rows.join("")) extra.push("furniture changed");
+  if (layout.blocked.join() !== m.blocked.join()) extra.push("doors locked or unlocked");
+  if (layout.fire >= 0) extra.push("fire, smoke " + $("spread").value + " m/s");
+  if (+$("herd").value > 0) extra.push("herding " + $("herd").value);
+  return NAMES[layout.name] + (extra.length ? " (" + extra.join(", ") + ")" : "");
+}
+
+function showBench(out, n, label) {
+  const top = Math.max(...out.map(o => o[1])), low = Math.min(...out.map(o => o[1]));
+  $("benchOut").innerHTML = out.map(([m, v, lo, hi]) => '<div class="brow"><span>' + METHODS[m] + '</span><div class="bar"><i style="width:' +
+    (100 * v / top).toFixed(1) + "%;background:" + (v === low ? "var(--green)" : "var(--none)") + '"></i></div><span class="num"><b>' + v.toFixed(1) +
+    " s</b></span></div>").join("") + '<p class="note">' + n + " people, " + label + ". Green = fastest. Every rule sees the same 10 crowds.</p>";
+}
+
+// live training
+let curve = [], base = {};
+function* trainGen(E, Q, randomFurniture) {
+  // training uses a copy of the room as it is now, without fire or herding
+  const rm0 = room, rows0 = layout.rows.slice(), blocked0 = layout.blocked.slice(), base0 = MODEL.rooms[layout.name].base;
+  const n = capN(+$("crowd").value), checks = [0, 1].map(j => spawn(rm0, n, rng(9000 + j))), r = rng(777 + seed);
+  const test = function* (policy, table) {
+    const ms = [];
+    for (let j = 0; j < 2; j++) {
+      const e = newEpisode(rm0, checks[j], policy, rng(300 + j), table);
+      while (!step(e)) if (e.t % 25 === 0) yield null;
+      ms.push(e.t * DT);
+    }
+    return (ms[0] + ms[1]) / 2;
+  };
+  base.nearest = yield* test("nearest", null);
+  base.best = yield* test("best", null);
+  curve = [[0, yield* test("q", Q)]];
+  drawCurve(E);
+  for (let ep = 0; ep < E; ep++) {
+    const frac = randomFurniture ? [0, 0.05, 0.1][randint(r, 3)] : 0;
+    const rows = frac ? addBlocks(rows0, frac, r, blocked0) : rows0;
+    const rm = makeRoom("train", rows, blocked0), temp = 5 * Math.pow(0.1, ep / (E - 1));
+    const k = Math.min(SIZES[randint(r, 5)], Math.floor(0.55 * rm.spawn.length));
+    const e = newEpisode(rm, spawn(rm, k, r), "q", r, Q, { learn: true, temp });
+    e.info = { ep: ep + 1, frac, rows, rows0, base: base0, temp };
+    while (!step(e)) yield e;
+    $("kE").textContent = ep + 1;
+    $("kT").textContent = temp.toFixed(2);
+    if ((ep + 1) % 10 === 0 || ep === E - 1) {
+      const v = yield* test("q", Q);
+      curve.push([ep + 1, v]);
+      $("kC").textContent = v.toFixed(1) + " s";
+      drawCurve(E);
+      showPolicy(Q);
+    }
+  }
+}
+
+function drawCurve(E) {
+  const cv = $("curve"), box = $("curveBox"), dpr = window.devicePixelRatio || 1, W = box.clientWidth, H = box.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  if (!curve.length) {
+    g.font = "15px Barlow, sans-serif"; g.fillStyle = colors.mute; g.textAlign = "center";
+    g.fillText("Press Train: the curve is drawn here while the table learns.", W / 2, H / 2);
+    return;
+  }
+  // the empty table at episode 0 is far slower than everything else: cap the axis and mark such points
+  const vals = curve.map(c => c[1]).concat([base.nearest, base.best]), cap = 1.3 * Math.max(base.nearest, base.best);
+  const lo = Math.floor(Math.min(...vals) * 0.9 / 10) * 10, hi = Math.ceil(Math.min(Math.max(...vals), cap) * 1.05 / 10) * 10;
+  const L = 44, R = 12, T = 10, B = 30, x = v => L + v / E * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  g.font = "13px Barlow, sans-serif"; g.fillStyle = colors.mute; g.strokeStyle = colors.line; g.lineWidth = 1;
+  const stepY = Math.max(10, Math.ceil((hi - lo) / 5 / 10) * 10);
+  for (let v = lo; v <= hi; v += stepY) {
+    g.beginPath(); g.moveTo(L, y(v)); g.lineTo(W - R, y(v)); g.stroke();
+    g.textAlign = "right"; g.fillText(v + " s", L - 6, y(v) + 4);
+  }
+  g.textAlign = "center";
+  for (let v = 0; v <= E; v += E / (W < 520 ? 2 : 4)) g.fillText(v, x(v), H - 10);
+  g.lineWidth = 2;
+  for (const [key, col, dash] of [["nearest", colors.ink, [2, 4]], ["best", colors.red, [7, 5]]]) {
+    g.strokeStyle = col; g.setLineDash(dash);
+    g.beginPath(); g.moveTo(L, y(base[key])); g.lineTo(W - R, y(base[key])); g.stroke();
+  }
+  g.setLineDash([]); g.strokeStyle = colors.green; g.lineWidth = 2.5;
+  const yy = v => y(Math.min(v, hi));
+  g.beginPath();
+  curve.forEach(([e, v], i) => i ? g.lineTo(x(e), yy(v)) : g.moveTo(x(e), yy(v)));
+  g.stroke();
+  g.fillStyle = colors.green;
+  for (const [e, v] of curve) {
+    g.beginPath(); g.arc(x(e), yy(v), 3, 0, 7); g.fill();
+    if (v > hi) { g.textAlign = "left"; g.fillText(Math.round(v) + " s, off the scale", x(e) + 8, yy(v) + 12); }
+  }
+}
+
+function showPolicy(Q) {
+  const labels = ["<-20", "-20", "-15", "-10", "-6", "-3", "-1"];
+  const block = (cur, qb) => {
+    let rows = "";
+    ["near", "mid", "far"].forEach((ph, pi) => {
+      rows += "<tr><th>" + ph + "</th>";
+      for (let b = 0; b < 7; b++) {
+        const q = Q[((b * 2 + cur) * 3 + pi) * 2 + qb];
+        if (q[0] === 0 && q[1] === 0) { rows += '<td style="color:var(--mute)">-</td>'; continue; }
+        const p = 1 / (1 + Math.exp(-(q[1] - q[0]) / 0.5));
+        rows += '<td style="background:color-mix(in oklab, var(--d3) ' + Math.round(p * 100) + '%, var(--green));color:#fff">' + p.toFixed(2) + "</td>";
+      }
+      rows += "</tr>";
+    });
+    return '<div class="scroll"><table><caption>' + (qb ? "Queue at best door" : "Nobody ahead") + ", heading to " + (cur ? "the best door" : "another door") + "</caption><tr><th></th>" +
+      labels.map(l => "<th>" + l + "</th>").join("") + "</tr>" + rows + "</table></div>";
+  };
+  $("pol").innerHTML = block(1, 1) + block(0, 1) + block(1, 0) + block(0, 0);
+}
+
+function drawMini(e) {
+  if (!e || !e.info) {
+    drawRoom($("mini").querySelector("canvas"), $("mini"), room, layout.base, null);
+    return;
+  }
+  drawRoom($("mini").querySelector("canvas"), $("mini"), e.room, e.info.rows.map((row, r) => row.split("").map((ch, c) => ch === "#" && e.info.rows0[r][c] === "#" ? e.info.base[r][c] : ".").join("")), e);
+  $("miniNote").textContent = "Episode " + e.info.ep + ": " + e.n + " people, " + Math.round(e.info.frac * 100) + " % extra furniture, " + (e.t * DT).toFixed(1) + " s, " + e.left + " inside.";
+}
+
+function startTrain() {
+  if (job) { job.stop = true; job.gen.return(); job.end(); job = null; return; }
+  const E = +$("eps").value, Q = MODEL.Q.map(() => [0, 0]);
+  $("train").textContent = "Stop"; $("bench").disabled = true; $("use").disabled = true; $("room").disabled = true;
+  job = {
+    gen: trainGen(E, Q, $("rb").checked), last: null,
+    frame() { drawMini(this.last); },
+    end() {
+      liveQ = Q; $("train").textContent = "Train again"; $("bench").disabled = false; $("use").disabled = false; $("room").disabled = false;
+      for (const p of panels) { const o = p.sel.querySelector('[value="qlive"]'); o.disabled = false; o.textContent = METHODS.qlive; }
+    }
+  };
+}
+
+function startBench() {
+  if (job) return;
+  const out = [];
+  $("bench").disabled = true; $("train").disabled = true; $("room").disabled = true;
+  job = { gen: benchGen(out), frame() {}, end() { $("bench").disabled = false; $("train").disabled = false; $("room").disabled = false; $("benchNote").textContent = "Done. Edit the room and run again to compare."; } };
+}
+
+$("room").innerHTML = ORDER.map(k => '<option value="' + k + '">' + NAMES[k] + "</option>").join("");
+$("room").value = "asym";
+$("room").addEventListener("change", () => loadRoom($("room").value));
+$("spread").addEventListener("change", () => { if (layout.fire >= 0) reset(false); });
+$("nofire").addEventListener("click", () => { if (layout.fire >= 0) { layout.fire = -1; reset(false); } });
+$("herd").addEventListener("input", () => { $("herdV").textContent = $("herd").value; reset(false); });
+$("crowd").addEventListener("input", () => reset(false));
+$("speed").addEventListener("input", () => { $("speedV").textContent = SPEEDS[+$("speed").value] + "x"; });
+$("play").addEventListener("click", () => {
+  if (panels.some(p => !p.ep || p.ep.done)) reset(false);
+  playing = !playing; $("play").textContent = playing ? "Pause" : "Play";
+});
+$("reset").addEventListener("click", () => reset(true));
+$("tool").addEventListener("click", ev => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  tool = b.dataset.t;
+  for (const x of $("tool").children) x.setAttribute("aria-pressed", x === b);
+});
+$("addb").addEventListener("click", () => { layout.rows = addBlocks(layout.rows, +$("frac").value, rng(seed * 31 + 7), layout.blocked); seed++; rebuild(); if (layout.fire < 0) fireHot = null; });
+$("clearb").addEventListener("click", () => { layout.rows = MODEL.rooms[layout.name].rows.slice(); rebuild(); });
+$("bench").addEventListener("click", startBench);
+$("train").addEventListener("click", startTrain);
+$("use").addEventListener("click", () => { panels[1].method = "qlive"; panels[1].sel.value = "qlive"; reset(false); });
+
+readColors();
+new MutationObserver(() => { readColors(); draw(); drawCurve(+$("eps").value); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); draw(); });
+const ro = new ResizeObserver(() => { draw(); if (curve.length) drawCurve(+$("eps").value); });
+ro.observe(document.body);
+buildPanels();
+loadRoom("asym");
+showPolicy(MODEL.Q);
+drawMini(null);
+drawCurve(200);
+playing = true;
+$("play").textContent = "Pause";
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

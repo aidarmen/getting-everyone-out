@@ -1,0 +1,27 @@
+Q-learning seed 4 frozen check 88.3 s
+Expected SARSA seed 0 frozen check 89.9 s
+SARSA seed 4 frozen check 87.8 s
+Expected SARSA seed 2 frozen check 129.2 s
+SARSA seed 0 frozen check 86.0 s
+Expected SARSA seed 3 frozen check 92.7 s
+Q-learning seed 3 frozen check 91.9 s
+Expected SARSA seed 4 frozen check 93.5 s
+Q-learning seed 0 frozen check 93.3 s
+Double Q-learning seed 0 frozen check 89.4 s
+SARSA seed 3 frozen check 88.4 s
+Expected SARSA seed 1 frozen check 90.5 s
+Q-learning seed 1 frozen check 86.3 s
+Double Q-learning seed 3 frozen check 88.0 s
+SARSA seed 1 frozen check 89.2 s
+Double Q-learning seed 4 frozen check 93.0 s
+SARSA seed 2 frozen check 92.1 s
+Double Q-learning seed 1 frozen check 91.9 s
+Q-learning seed 2 frozen check 87.0 s
+Double Q-learning seed 2 frozen check 95.0 s
+Q-learning tables equal to the v2 q_queue tables: True
+timeouts: 0
+Q-learning frozen check start 308.8 end 89.4 seeds [93.3 86.3 87.  91.9 88.3] test mean 76.9 hall3 68.1 asym 73.4 big4 43.6 furniture 100.8 tower3 98.7 vs Q-learning p 1.0
+SARSA frozen check start 245.9 end 88.7 seeds [86.  89.2 92.1 88.4 87.8] test mean 77.8 hall3 68.1 asym 75.9 big4 43.0 furniture 103.0 tower3 98.9 vs Q-learning p 0.002
+Expected SARSA frozen check start 229.6 end 99.2 seeds [ 89.9  90.5 129.2  92.7  93.5] test mean 83.4 hall3 71.8 asym 87.8 big4 44.9 furniture 111.3 tower3 101.3 vs Q-learning p 0.0
+Double Q-learning frozen check start 335.6 end 91.5 seeds [89.4 91.9 95.  88.  93. ] test mean 77.2 hall3 68.4 asym 73.7 big4 43.2 furniture 102.2 tower3 98.4 vs Q-learning p 0.1905
+ALGOS_DONE

@@ -1,0 +1,19 @@
+asym nearest door 94.5 s
+asym Q-learning 78.0 s
+furniture nearest door 168.3 s
+furniture Q-learning 141.9 s
+towerasym nearest door 157.2 s
+towerasym Q-learning 137.7 s
+table after 500 episodes equals q_queue_0: True
+demo_learning after 0 episodes 132.6 s
+demo_learning after 25 episodes 66.0 s
+demo_learning after 100 episodes 72.0 s
+demo_learning after 500 episodes 69.9 s
+demo_fire nearest door 130.8 s
+demo_fire best response 114.3 s
+demo_fire Q-learning 121.5 s
+demo_groups everyone alone 90.9 s
+demo_groups half in groups of 2 to 4 100.8 s
+demo_random_room nearest door 118.8 s
+demo_random_room best response 88.2 s
+demo_random_room Q-learning 94.8 s

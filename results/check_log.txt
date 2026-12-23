@@ -1,0 +1,21 @@
+js hall2  nearest 128.8
+js hall2  best 98.8
+js hall2  q 98.2
+js asym  nearest 98.9
+js asym  best 69.1
+js asym  q 70.9
+js tower3  nearest 100.5
+js tower3  best 96.6
+js tower3  q 99.7
+js towerasym  nearest 126.0
+js towerasym  best 99.3
+js towerasym  q 105.9
+js hall3 fire 0.3 m/s nearest 131.5
+js hall3 fire 0.3 m/s best 107.4
+js hall3 fire 0.3 m/s q 105.3
+js asym herding 0.6 nearest 98.7
+js asym herding 0.6 best 69.5
+js asym herding 0.6 q 72.3
+js tower3 fire 0.3 m/s nearest 134.8
+js tower3 fire 0.3 m/s best 131.7
+js tower3 fire 0.3 m/s q 134.8

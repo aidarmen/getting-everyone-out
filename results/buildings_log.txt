@@ -1,0 +1,51 @@
+frozen check: nearest 86.9 best 71.2 v2 table 72.4
+eval at end per seed [ 72.7 113.9  78.1  71.5  71.1  71.8  72.5  71.9  74.4  72.8] median 72.6
+checks worse than nearest door after episode 100: 9 of 180
+timeouts in all runs: 0
+tower2 50 random 46.7 nearest 44.6 best 43.9 q_queue 44.4 q_build 46.9
+tower2 100 random 58.1 nearest 57.3 best 55.0 q_queue 56.1 q_build 55.7
+tower2 200 random 85.1 nearest 84.9 best 83.6 q_queue 83.4 q_build 83.3
+tower2 300 random 111.7 nearest 111.4 best 107.3 q_queue 107.1 q_build 107.6
+tower2 400 random 136.6 nearest 135.4 best 132.6 q_queue 133.8 q_build 133.8
+tower3 50 random 56.9 nearest 52.6 best 54.3 q_queue 53.7 q_build 58.1
+tower3 100 random 68.2 nearest 67.7 best 65.4 q_queue 66.5 q_build 67.0
+tower3 200 random 101.2 nearest 99.8 best 99.0 q_queue 98.7 q_build 98.3
+tower3 300 random 134.4 nearest 130.6 best 130.8 q_queue 130.8 q_build 131.9
+tower3 400 random 167.7 nearest 165.2 best 162.1 q_queue 163.1 q_build 163.2
+towerasym 50 random 57.3 nearest 57.4 best 54.7 q_queue 55.4 q_build 58.8
+towerasym 100 random 77.5 nearest 78.7 best 69.1 q_queue 72.7 q_build 73.4
+towerasym 200 random 122.6 nearest 125.8 best 100.2 q_queue 106.1 q_build 107.9
+towerasym 300 random 171.2 nearest 173.6 best 130.9 q_queue 139.2 q_build 142.1
+towerasym 400 random 221.4 nearest 221.5 best 164.0 q_queue 173.1 q_build 175.6
+hall6 50 random 26.9 nearest 16.5 best 15.1 q_queue 16.7 q_build 21.0
+hall6 100 random 29.4 nearest 25.1 best 20.9 q_queue 21.9 q_build 26.1
+hall6 200 random 43.4 nearest 44.0 best 32.2 q_queue 33.5 q_build 36.7
+hall6 300 random 58.2 nearest 65.7 best 43.8 q_queue 44.9 q_build 47.6
+hall6 400 random 75.5 nearest 85.8 best 54.9 q_queue 57.0 q_build 60.0
+hall8 50 random 26.3 nearest 13.8 best 14.0 q_queue 14.7 q_build 17.3
+hall8 100 random 28.7 nearest 19.7 best 17.9 q_queue 19.3 q_build 21.1
+hall8 200 random 42.3 nearest 32.7 best 25.5 q_queue 27.7 q_build 29.3
+hall8 300 random 56.4 nearest 49.6 best 35.3 q_queue 36.7 q_build 37.2
+hall8 400 random 72.3 nearest 64.5 best 43.3 q_queue 45.3 q_build 46.1
+tower2 200 q_queue vs nearest: median -0.9 CI -2.3 0.4 faster in 17 of 30
+tower2 200 q_build vs nearest: median -0.8 CI -1.5 0.3 faster in 19 of 30
+tower2 400 q_queue vs nearest: median -2.0 CI -3.8 0.1 faster in 19 of 30
+tower2 400 q_build vs nearest: median -0.8 CI -2.9 -0.2 faster in 21 of 30
+tower3 200 q_queue vs nearest: median -0.3 CI -3.1 1.6 faster in 15 of 30
+tower3 200 q_build vs nearest: median -0.2 CI -3.7 1.4 faster in 17 of 30
+tower3 400 q_queue vs nearest: median -3.4 CI -6.7 2.0 faster in 17 of 30
+tower3 400 q_build vs nearest: median -3.0 CI -6.3 2.2 faster in 18 of 30
+towerasym 200 q_queue vs nearest: median -19.2 CI -22.4 -15.0 faster in 30 of 30
+towerasym 200 q_build vs nearest: median -17.3 CI -22.2 -13.8 faster in 30 of 30
+towerasym 400 q_queue vs nearest: median -48.9 CI -52.6 -43.1 faster in 30 of 30
+towerasym 400 q_build vs nearest: median -45.8 CI -50.9 -41.5 faster in 30 of 30
+hall6 200 q_queue vs nearest: median -9.6 CI -11.2 -7.2 faster in 30 of 30
+hall6 200 q_build vs nearest: median -8.9 CI -11.8 -5.7 faster in 28 of 30
+hall6 400 q_queue vs nearest: median -26.7 CI -32.6 -22.6 faster in 30 of 30
+hall6 400 q_build vs nearest: median -26.4 CI -28.7 -23.2 faster in 29 of 30
+hall8 200 q_queue vs nearest: median -4.4 CI -6.0 -2.8 faster in 25 of 30
+hall8 200 q_build vs nearest: median -3.1 CI -5.0 -1.1 faster in 22 of 30
+hall8 400 q_queue vs nearest: median -19.5 CI -24.0 -13.7 faster in 30 of 30
+hall8 400 q_build vs nearest: median -18.4 CI -22.3 -14.8 faster in 30 of 30
+tower3 300 people nearest door 126.0 s, peak on stairs 136 floor 3 empty at 55.8 s floor 2 empty at 84.3 s ground floor empty at 30.6 s
+tower3 300 people Q-learning 128.7 s, peak on stairs 134 floor 3 empty at 52.5 s floor 2 empty at 84.0 s ground floor empty at 34.2 s

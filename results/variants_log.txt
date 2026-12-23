@@ -1,0 +1,92 @@
+types shared seed 0 frozen check start 103.7 end 92.4
+crush 0.5 seed 0 frozen check start 92.5 end 88.1
+crush 2 seed 0 frozen check start 118.0 end 89.8
+types split seed 3 frozen check start 126.5 end 94.4
+crush 0.5 seed 4 frozen check start 106.1 end 86.9
+crush 2 seed 3 frozen check start 98.5 end 91.8
+types shared seed 3 frozen check start 121.5 end 94.1
+crush 0.5 seed 2 frozen check start 488.7 end 92.7
+crush 2 seed 2 frozen check start 181.8 end 91.4
+types shared seed 2 frozen check start 1033.7 end 93.0
+crush 1 seed 0 frozen check start 113.6 end 92.3
+crush 2 seed 4 frozen check start 102.5 end 90.7
+types split seed 0 frozen check start 150.3 end 96.0
+crush 0.5 seed 3 frozen check start 91.0 end 94.1
+crush 2 seed 1 frozen check start 1045.7 end 89.3
+types split seed 4 frozen check start 1404.0 end 95.7
+crush 1 seed 4 frozen check start 107.4 end 92.2
+ranks 4 seed 2 frozen check start 576.9 end 73.1
+types shared seed 4 frozen check start 118.7 end 90.8
+crush 0.5 seed 1 frozen check start 1045.7 end 89.2
+ranks 4 seed 0 frozen check start 613.4 end 79.1
+types split seed 1 frozen check start 1071.5 end 91.1
+crush 1 seed 2 frozen check start 212.1 end 91.3
+ranks 4 seed 3 frozen check start 593.4 end 71.0
+types shared seed 1 frozen check start 1064.6 end 96.0
+crush 1 seed 3 frozen check start 114.7 end 86.1
+ranks 4 seed 1 frozen check start 619.3 end 75.5
+types split seed 2 frozen check start 787.3 end 89.9
+crush 1 seed 1 frozen check start 1045.7 end 89.8
+ranks 4 seed 4 frozen check start 592.9 end 74.1
+timeouts: 0
+learning types shared frozen check start 488.4 end 93.3 per seed [92.4 96.  93.  94.1 90.8]
+learning types split frozen check start 707.9 end 93.4 per seed [96.  91.1 89.9 94.4 95.7]
+learning crush 0.5 frozen check start 364.8 end 90.2 per seed [88.1 89.2 92.7 94.1 86.9]
+learning crush 1 frozen check start 318.7 end 90.3 per seed [92.3 89.8 91.3 86.1 92.2]
+learning crush 2 frozen check start 309.3 end 90.6 per seed [89.8 89.3 91.4 91.8 90.7]
+learning ranks 4 frozen check start 599.2 end 74.5 per seed [79.1 75.5 73.1 71.  74.1]
+types hall2 nearest makespan 134.1 slow people 80.4 others 52.2
+types hall2 best makespan 100.4 slow people 71.1 others 45.3
+types hall2 q_queue makespan 102.6 slow people 71.4 others 46.3
+types hall2 shared makespan 103.7 slow people 71.4 others 46.1
+types hall2 split makespan 105.4 slow people 71.7 others 46.9
+types hall2 split vs shared: slow people 0.0 p 0.7151 makespan 2.3 p 0.0277
+types asym nearest makespan 100.8 slow people 52.2 others 36.8
+types asym best makespan 71.7 slow people 48.2 others 31.5
+types asym q_queue makespan 75.7 slow people 48.8 others 32.3
+types asym shared makespan 78.8 slow people 48.1 others 32.1
+types asym split makespan 79.8 slow people 49.3 others 32.5
+types asym split vs shared: slow people 1.0 p 0.0106 makespan 0.5 p 0.2894
+types tower3 nearest makespan 119.0 slow people 70.0 others 43.5
+types tower3 best makespan 117.6 slow people 70.6 others 43.3
+types tower3 q_queue makespan 116.2 slow people 69.7 others 43.4
+types tower3 shared makespan 117.4 slow people 70.2 others 43.4
+types tower3 split makespan 117.3 slow people 70.2 others 43.3
+types tower3 split vs shared: slow people 0.4 p 0.7611 makespan -0.2 p 0.6808
+policy normal people Q(second) - Q(best) by gap bin [-42.9 -14.3 -12.2 -13.1  -7.6  -6.2   4.9]
+policy slow people Q(second) - Q(best) by gap bin [-37.7 -11.8 -20.1 -12.8  -4.5  -6.1  -0.6]
+crush 200 nearest dense person-seconds 1388 makespan 92.3 hall3 91.6 asym 95.4 big4 46.3 furniture 128.2 tower3 99.8
+crush 200 best dense person-seconds 927 makespan 75.4 hall3 67.9 asym 70.2 big4 41.1 furniture 98.7 tower3 99.0
+crush 200 w0 dense person-seconds 961 makespan 76.9 hall3 68.1 asym 73.4 big4 43.6 furniture 100.8 tower3 98.7
+crush 200 w0.5 dense person-seconds 987 makespan 77.3 hall3 68.6 asym 74.6 big4 43.0 furniture 101.8 tower3 98.4
+crush 200 w1 dense person-seconds 956 makespan 77.0 hall3 68.2 asym 72.9 big4 43.0 furniture 102.2 tower3 98.5
+crush 200 w2 dense person-seconds 961 makespan 78.7 hall3 69.4 asym 77.7 big4 43.6 furniture 103.9 tower3 98.6
+crush 200 w 0.5 vs w0: dense median 19 p 0.0086 makespan median 0.3 p 0.0649
+crush 200 w 1 vs w0: dense median -8 p 0.1637 makespan median 0.4 p 0.4203
+crush 200 w 2 vs w0: dense median 0 p 0.8571 makespan median 1.7 p 0.0
+crush 400 nearest dense person-seconds 10003 makespan 175.4 hall3 180.0 asym 194.3 big4 87.3 furniture 250.2 tower3 165.2
+crush 400 best dense person-seconds 7554 makespan 138.3 hall3 128.2 asym 133.7 big4 75.4 furniture 192.2 tower3 162.1
+crush 400 w0 dense person-seconds 7854 makespan 140.2 hall3 130.9 asym 137.4 big4 76.3 furniture 193.4 tower3 163.1
+crush 400 w0.5 dense person-seconds 8008 makespan 140.5 hall3 130.3 asym 138.0 big4 77.2 furniture 194.2 tower3 162.7
+crush 400 w1 dense person-seconds 7793 makespan 140.6 hall3 131.5 asym 136.6 big4 77.0 furniture 194.3 tower3 163.5
+crush 400 w2 dense person-seconds 7851 makespan 142.0 hall3 131.3 asym 144.1 big4 77.5 furniture 194.2 tower3 162.8
+crush 400 w 0.5 vs w0: dense median 104 p 0.0 makespan median 0.3 p 0.3265
+crush 400 w 1 vs w0: dense median -26 p 0.0288 makespan median 0.7 p 0.1922
+crush 400 w 2 vs w0: dense median 7 p 0.8402 makespan median 1.4 p 0.0001
+ranks 200 nearest big4 46.3 hall6 44.0 hall8 32.7 towerasym 125.8
+ranks 200 best big4 41.1 hall6 32.2 hall8 25.5 towerasym 100.2
+ranks 200 q_build big4 54.9 hall6 39.7 hall8 30.5 towerasym 108.2
+ranks 200 ranks4 big4 54.4 hall6 37.9 hall8 30.1 towerasym 107.7
+ranks 200 big4 ranks4 vs q_build median 1.7 p 0.5158 faster in 13 of 30
+ranks 200 hall6 ranks4 vs q_build median 1.6 p 0.0427 faster in 8 of 30
+ranks 200 hall8 ranks4 vs q_build median 1.0 p 0.0917 faster in 9 of 30
+ranks 200 towerasym ranks4 vs q_build median -0.4 p 0.7189 faster in 16 of 30
+ranks 400 nearest big4 87.3 hall6 85.8 hall8 64.5 towerasym 221.5
+ranks 400 best big4 75.4 hall6 54.9 hall8 43.3 towerasym 164.0
+ranks 400 q_build big4 90.6 hall6 63.9 hall8 46.6 towerasym 177.4
+ranks 400 ranks4 big4 93.0 hall6 71.0 hall8 52.4 towerasym 176.3
+ranks 400 big4 ranks4 vs q_build median 6.1 p 0.2449 faster in 11 of 30
+ranks 400 hall6 ranks4 vs q_build median 4.4 p 0.0002 faster in 4 of 30
+ranks 400 hall8 ranks4 vs q_build median 2.0 p 0.0005 faster in 5 of 30
+ranks 400 towerasym ranks4 vs q_build median -2.8 p 0.0277 faster in 21 of 30
+python3 variants.py  6678.44s user 22.35s system 747% cpu 14:56.09 total

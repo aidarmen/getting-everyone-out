@@ -1,0 +1,44 @@
+fixed seed 2 final frozen eval: 93.4 s
+egreedy seed 1 final frozen eval: 88.9 s
+fixed seed 0 final frozen eval: 88.6 s
+egreedy seed 0 final frozen eval: 102.6 s
+queue seed 0 final frozen eval: 93.3 s
+egreedy seed 4 final frozen eval: 87.5 s
+queue seed 3 final frozen eval: 91.9 s
+egreedy seed 2 final frozen eval: 90.7 s
+queue seed 1 final frozen eval: 86.3 s
+egreedy seed 3 final frozen eval: 105.2 s
+queue seed 4 final frozen eval: 88.3 s
+nearfar seed 0 final frozen eval: 114.4 s
+proposal seed 0 final frozen eval: 119.3 s
+fixed seed 4 final frozen eval: 88.5 s
+nearfar seed 1 final frozen eval: 96.7 s
+proposal seed 3 final frozen eval: 92.5 s
+fixed seed 1 final frozen eval: 89.5 s
+nearfar seed 3 final frozen eval: 93.9 s
+proposal seed 1 final frozen eval: 99.7 s
+queue seed 2 final frozen eval: 87.0 s
+nearfar seed 4 final frozen eval: 99.3 s
+proposal seed 4 final frozen eval: 114.4 s
+fixed seed 3 final frozen eval: 93.3 s
+nearfar seed 2 final frozen eval: 100.4 s
+proposal seed 2 final frozen eval: 97.9 s
+frozen eval baselines: {'random': np.float64(95.0), 'nearest': np.float64(112.0), 'best': np.float64(86.9)}
+queue eval at start: 225.3 s, at end: 89.4 s, seeds [93.3 86.3 87.  91.9 88.3]
+fixed eval at start: 225.3 s, at end: 90.6 s, seeds [88.6 89.5 93.4 93.3 88.5]
+nearfar eval at start: 235.4 s, at end: 101.0 s, seeds [114.4  96.7 100.4  93.9  99.3]
+egreedy eval at start: 223.1 s, at end: 95.0 s, seeds [102.6  88.9  90.7 105.2  87.5]
+proposal eval at start: 231.4 s, at end: 104.8 s, seeds [119.3  99.7  97.9  92.5 114.4]
+states each table has seen: [83 84 84 84 83] of which not sure (chance 0.05 to 0.95): [1 2 8 3 2]
+policy queue at best door heading to another door near share picking second door by gap bin: 1.0 1.0 1.0 1.0 1.0 1.0 1.0
+policy queue at best door heading to another door mid share picking second door by gap bin: 0.0 1.0 1.0 0.8 1.0 1.0 0.4
+policy queue at best door heading to another door far share picking second door by gap bin: 0.2 0.4 0.0 0.6 0.4 0.0 0.4
+policy queue at best door heading to the best door near share picking second door by gap bin: 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+policy queue at best door heading to the best door mid share picking second door by gap bin: 0.0 0.2 0.0 0.0 0.0 0.4 0.2
+policy queue at best door heading to the best door far share picking second door by gap bin: 0.2 0.6 1.0 0.8 0.8 0.8 1.0
+policy nobody ahead heading to another door near share picking second door by gap bin: 0.0 0.0 0.0 0.0 0.0 0.2 0.6
+policy nobody ahead heading to another door mid share picking second door by gap bin: 0.0 0.2 0.0 0.0 0.2 0.4 0.2
+policy nobody ahead heading to another door far share picking second door by gap bin: 0.2 0.4 0.4 0.4 0.2 0.2 0.2
+policy nobody ahead heading to the best door near share picking second door by gap bin: 0.0 0.0 0.0 0.0 0.0 0.2 0.3
+policy nobody ahead heading to the best door mid share picking second door by gap bin: 0.0 0.0 0.0 0.2 0.2 0.2 0.2
+policy nobody ahead heading to the best door far share picking second door by gap bin: 0.0 0.0 0.0 0.2 0.4 0.2 0.0

@@ -1,0 +1,54 @@
+team seed 1 frozen check 167.6
+pg seed 3 frozen check 88.9
+imitate seed 3 decisions 2305136 share second door 0.231 held-out accuracy 0.991
+team seed 4 frozen check 91.4
+pg seed 0 frozen check 93.9
+imitate seed 0 decisions 2324311 share second door 0.221 held-out accuracy 0.988
+imitate seed 4 decisions 2207410 share second door 0.208 held-out accuracy 0.988
+indep seed 3 frozen check 201.4
+indep seed 2 frozen check 165.5
+pg seed 4 frozen check 90.3
+tree seed 0 decisions 2324311 share second door 0.221 held-out accuracy 0.991
+team seed 2 frozen check 177.4
+indep seed 0 frozen check 139.0
+tree seed 2 decisions 2199805 share second door 0.218 held-out accuracy 0.99
+team seed 3 frozen check 170.0
+pg seed 1 frozen check 90.2
+imitate seed 1 decisions 2281892 share second door 0.212 held-out accuracy 0.989
+tree seed 3 decisions 2305136 share second door 0.231 held-out accuracy 0.991
+team seed 0 frozen check 89.4
+pg seed 2 frozen check 88.0
+imitate seed 2 decisions 2199805 share second door 0.218 held-out accuracy 0.987
+tree seed 4 decisions 2207410 share second door 0.208 held-out accuracy 0.99
+learning team frozen check start 776.0 end 139.1 per seed [ 89.4 167.6 177.4 170.   91.4]
+learning indep frozen check start 525.5 end 189.3 per seed [139.  175.  165.5 201.4 265.6]
+learning pg frozen check start 226.2 end 90.3 per seed [93.9 90.2 88.  88.9 90.3]
+learning net frozen check start 289.8 end 91.8 per seed [93.3 89.7 94.3 90.3 91.2]
+learning imitate frozen check start 106.2 end 106.2 per seed [118.6  97.1 112.8  99.8 102.8]
+learning tree frozen check start 101.5 end 101.5 per seed [104.1  97.9 103.1 105.   97.3]
+runs with people left: {'q': 0, 'team': 340, 'indep': 347, 'pg': 0, 'net': 0, 'imitate': 13, 'tree': 3} of 2700
+hall2 200 q 100.6 team 251.3 indep 207.9 pg 100.8 net 102.2 imitate 122.6 tree 120.0
+hall3 200 q 68.1 team 115.8 indep 99.1 pg 69.9 net 67.5 imitate 76.3 tree 73.7
+lroom 200 q 68.2 team 138.6 indep 123.2 pg 69.4 net 68.0 imitate 73.9 tree 72.1
+pillar 200 q 106.6 team 120.8 indep 134.5 pg 105.6 net 106.3 imitate 138.7 tree 134.3
+blocked 200 q 99.4 team 775.3 indep 887.9 pg 103.4 net 99.6 imitate 116.1 tree 117.1
+asym 200 q 73.4 team 595.2 indep 572.8 pg 77.8 net 72.3 imitate 96.3 tree 94.9
+big4 200 q 43.6 team 244.2 indep 115.6 pg 43.6 net 42.4 imitate 47.9 tree 46.2
+corridor 200 q 66.6 team 274.1 indep 124.8 pg 64.6 net 63.0 imitate 74.8 tree 68.5
+furniture 200 q 100.8 team 275.6 indep 195.2 pg 101.2 net 101.6 imitate 121.8 tree 117.8
+tower3 200 q 98.7 team 207.1 indep 116.4 pg 98.2 net 98.4 imitate 102.2 tree 101.1
+hall2 400 q 192.3 team 428.4 indep 480.4 pg 194.1 net 199.6 imitate 245.4 tree 240.6
+hall3 400 q 130.9 team 171.0 indep 196.1 pg 134.0 net 130.1 imitate 145.0 tree 142.1
+pillar 400 q 206.6 team 232.0 indep 287.9 pg 203.0 net 205.8 imitate 276.3 tree 267.3
+blocked 400 q 194.9 team 791.8 indep 1494.0 pg 195.6 net 194.4 imitate 213.5 tree 219.8
+asym 400 q 137.4 team 713.3 indep 1343.9 pg 139.5 net 140.2 imitate 206.7 tree 195.5
+big4 400 q 76.3 team 236.5 indep 213.1 pg 77.7 net 75.9 imitate 82.2 tree 79.3
+furniture 400 q 193.4 team 423.2 indep 457.9 pg 193.9 net 196.0 imitate 352.4 tree 265.9
+tower3 400 q 163.1 team 281.9 indep 224.2 pg 162.9 net 163.7 imitate 168.6 tree 166.5
+team mean of all pairs 348.7 q 117.8 median vs q 113.9 p 0.0 faster than q in 0 of 18 pairs
+indep mean of all pairs 404.2 q 117.8 median vs q 89.2 p 0.0 faster than q in 0 of 18 pairs
+pg mean of all pairs 118.6 q 117.8 median vs q 0.8 p 0.0 faster than q in 5 of 18 pairs
+net mean of all pairs 118.2 q 117.8 median vs q 0.1 p 0.1101 faster than q in 11 of 18 pairs
+imitate mean of all pairs 147.8 q 117.8 median vs q 15.7 p 0.0 faster than q in 0 of 18 pairs
+tree mean of all pairs 140.1 q 117.8 median vs q 15.5 p 0.0 faster than q in 0 of 18 pairs
+python3 -u learners.py  15796.30s user 341.61s system 512% cpu 52:27.52 total

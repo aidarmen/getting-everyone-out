@@ -1,0 +1,12 @@
+# speaker script and files that contain it (speaker notes)
+presentation/SPEECH*.pdf
+presentation/*.pptx
+presentation/index.html
+# old deck
+presentation/Getting_everyone_out.pdf
+# defense guide, submission copy
+GUIDE.html
+endterm_code.zip
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
